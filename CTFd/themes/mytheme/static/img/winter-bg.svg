@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Sky gradient -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#e8f4f8"/>
+      <stop offset="30%"  stop-color="#d0e8f0"/>
+      <stop offset="60%"  stop-color="#b8dce8"/>
+      <stop offset="100%" stop-color="#a0d0e0"/>
+    </linearGradient>
+
+    <!-- Soft glow for horizon -->
+    <radialGradient id="horizonGlow" cx="50%" cy="55%" r="60%">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="50%"  stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Distant mountain gradient -->
+    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#c0dde8"/>
+      <stop offset="100%" stop-color="#a8d0e0"/>
+    </linearGradient>
+
+    <!-- Mid-distance gradient -->
+    <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#b0d8e8"/>
+      <stop offset="100%" stop-color="#98c8d8"/>
+    </linearGradient>
+
+    <!-- Blur filters for depth -->
+    <filter id="blurFar"  x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="blurMid"  x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+
+  <!-- ========== SKY ========== -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <rect width="1920" height="1080" fill="url(#horizonGlow)"/>
+
+  <!-- ========== DISTANT MOUNTAINS ========== -->
+  <path d="M0,520 Q150,460 350,500 T750,470 T1150,490 T1550,460 T1920,480 L1920,1080 L0,1080 Z" fill="url(#mtnFar)" opacity="0.6" filter="url(#blurFar)"/>
+
+  <!-- ========== FAR TREES (tiny, blurred) ========== -->
+  <g filter="url(#blurFar)" opacity="0.5">
+    <!-- Far left cluster -->
+    <path d="M40,520 L55,460 L70,520 Z" fill="#b0d4e0"/>
+    <path d="M55,460 L60,450 L65,460 Z" fill="#ffffff" opacity="0.6"/>
+    <path d="M20,530 L35,480 L50,530 Z" fill="#b8d8e4"/>
+    <path d="M80,525 L95,470 L110,525 Z" fill="#b0d4e0"/>
+    <path d="M140,520 L155,465 L170,520 Z" fill="#b8d8e4"/>
+    <path d="M220,525 L235,475 L250,525 Z" fill="#b0d4e0"/>
+
+    <!-- Far right cluster -->
+    <path d="M1670,520 L1685,465 L1700,520 Z" fill="#b8d8e4"/>
+    <path d="M1740,525 L1755,470 L1770,525 Z" fill="#b0d4e0"/>
+    <path d="M1810,520 L1825,460 L1840,520 Z" fill="#b8d8e4"/>
+    <path d="M1860,530 L1875,480 L1890,530 Z" fill="#b0d4e0"/>
+    <path d="M1900,525 L1910,485 L1920,525 Z" fill="#b8d8e4"/>
+  </g>
+
+  <!-- ========== MID-DISTANCE TREES (medium size, slight blur) ========== -->
+  <g filter="url(#blurMid)" opacity="0.7">
+    <!-- Mid left -->
+    <path d="M-20,580 L20,440 L60,580 Z" fill="#98c8d8"/>
+    <path d="M20,440 L30,420 L40,440 Z" fill="#ffffff" opacity="0.7"/>
+    <path d="M5,480 L20,440 L35,480 Z" fill="#ffffff" opacity="0.4"/>
+    <path d="M40,590 L80,450 L120,590 Z" fill="#a0cce0"/>
+    <path d="M80,450 L95,425 L110,450 Z" fill="#ffffff" opacity="0.7"/>
+    <path d="M65,500 L80,450 L95,500 Z" fill="#ffffff" opacity="0.4"/>
+    <path d="M100,585 L140,460 L180,585 Z" fill="#98c8d8"/>
+    <path d="M180,595 L220,470 L260,595 Z" fill="#a0cce0"/>
+
+    <!-- Mid right -->
+    <path d="M1660,585 L1700,460 L1740,585 Z" fill="#98c8d8"/>
+    <path d="M1700,460 L1715,435 L1730,460 Z" fill="#ffffff" opacity="0.7"/>
+    <path d="M1720,595 L1760,450 L1800,595 Z" fill="#a0cce0"/>
+    <path d="M1760,450 L1775,425 L1790,450 Z" fill="#ffffff" opacity="0.7"/>
+    <path d="M1780,590 L1820,455 L1860,590 Z" fill="#98c8d8"/>
+    <path d="M1820,455 L1835,430 L1850,455 Z" fill="#ffffff" opacity="0.7"/>
+    <path d="M1840,600 L1880,470 L1920,600 Z" fill="#a0cce0"/>
+  </g>
+
+  <!-- ========== MID-GROUND HILL ========== -->
+  <path d="M0,650 Q200,600 450,640 T900,620 T1400,640 T1920,610 L1920,1080 L0,1080 Z" fill="#c8e4f0" opacity="0.5"/>
+
+  <!-- ========== CLOSER TREES LEFT (sharp, detailed) ========== -->
+  <g opacity="0.85">
+    <!-- Tree 1 - leftmost -->
+    <path d="M80,850 L140,600 L200,850 Z" fill="#88c0d4"/>
+    <path d="M80,850 L140,600 L110,650 L140,600 L170,650 L140,600 L200,850 Z" fill="none"/>
+    <!-- Snow layers on tree 1 -->
+    <path d="M140,600 L110,650 L125,645 L140,605 L155,645 L170,650 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M140,605 L125,645 L140,640 L155,645 Z" fill="#e8f4f8" opacity="0.6"/>
+    <path d="M140,600 L130,615 L140,610 L150,615 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 2 -->
+    <path d="M180,880 L250,580 L320,880 Z" fill="#80bcd0"/>
+    <path d="M250,580 L210,650 L250,640 L290,650 Z" fill="#ffffff" opacity="0.8"/>
+    <path d="M250,640 L220,700 L250,690 L280,700 Z" fill="#e0f0f5" opacity="0.6"/>
+    <path d="M250,580 L235,605 L250,600 L265,605 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 3 -->
+    <path d="M320,860 L380,620 L440,860 Z" fill="#88c0d4"/>
+    <path d="M380,620 L345,680 L380,670 L415,680 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M380,670 L355,720 L380,710 L405,720 Z" fill="#e8f4f8" opacity="0.5"/>
+    <path d="M380,620 L365,640 L380,635 L395,640 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 4 - smaller -->
+    <path d="M450,840 L490,680 L530,840 Z" fill="#90c4d8"/>
+    <path d="M490,680 L465,720 L490,715 L515,720 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M490,680 L480,695 L490,692 L500,695 Z" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- ========== CLOSER TREES RIGHT ========== -->
+  <g opacity="0.85">
+    <!-- Tree 1 - rightmost -->
+    <path d="M1720,850 L1780,600 L1840,850 Z" fill="#88c0d4"/>
+    <path d="M1780,600 L1750,650 L1780,645 L1810,650 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M1780,645 L1760,690 L1780,685 L1800,690 Z" fill="#e8f4f8" opacity="0.5"/>
+    <path d="M1780,600 L1770,615 L1780,610 L1790,615 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 2 -->
+    <path d="M1600,880 L1670,580 L1740,880 Z" fill="#80bcd0"/>
+    <path d="M1670,580 L1630,650 L1670,640 L1710,650 Z" fill="#ffffff" opacity="0.8"/>
+    <path d="M1670,640 L1640,700 L1670,690 L1700,700 Z" fill="#e0f0f5" opacity="0.6"/>
+    <path d="M1670,580 L1655,605 L1670,600 L1685,605 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 3 -->
+    <path d="M1480,860 L1540,620 L1600,860 Z" fill="#88c0d4"/>
+    <path d="M1540,620 L1505,680 L1540,670 L1575,680 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M1540,670 L1515,720 L1540,710 L1565,720 Z" fill="#e8f4f8" opacity="0.5"/>
+    <path d="M1540,620 L1525,640 L1540,635 L1555,640 Z" fill="#ffffff" opacity="0.9"/>
+
+    <!-- Tree 4 - smaller -->
+    <path d="M1390,840 L1430,680 L1470,840 Z" fill="#90c4d8"/>
+    <path d="M1430,680 L1405,720 L1430,715 L1455,720 Z" fill="#ffffff" opacity="0.75"/>
+    <path d="M1430,680 L1420,695 L1430,692 L1440,695 Z" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- ========== SNOW HILLS / GROUND ========== -->
+  <!-- Back hill layer -->
+  <path d="M0,750 Q300,680 650,740 T1300,710 T1920,760 L1920,1080 L0,1080 Z" fill="#d8ecf4" opacity="0.65"/>
+
+  <!-- Mid hill layer -->
+  <path d="M0,820 Q400,760 850,830 T1600,790 T1920,840 L1920,1080 L0,1080 Z" fill="#e4f2f8" opacity="0.75"/>
+
+  <!-- Front hill layer (main snow ground) -->
+  <path d="M0,900 Q500,860 1000,920 T1920,880 L1920,1080 L0,1080 Z" fill="#f0f8fb" opacity="0.85"/>
+
+  <!-- Very front snow drift -->
+  <path d="M0,980 Q600,940 1200,990 T1920,960 L1920,1080 L0,1080 Z" fill="#ffffff" opacity="0.9"/>
+
+  <!-- ========== FROST BUSHES & DETAILS ========== -->
+  <!-- Left frost bushes -->
+  <g fill="#c8e4f0" opacity="0.6">
+    <ellipse cx="60" cy="920" rx="40" ry="25"/>
+    <ellipse cx="90" cy="930" rx="30" ry="20"/>
+    <ellipse cx="30" cy="935" rx="25" ry="18"/>
+    <!-- Branch twigs -->
+    <path d="M50,910 Q55,880 60,890" stroke="#b8dce8" stroke-width="2" fill="none"/>
+    <path d="M70,915 Q75,885 80,895" stroke="#b8dce8" stroke-width="1.5" fill="none"/>
+    <circle cx="60" cy="890" r="3" fill="#ffffff" opacity="0.7"/>
+    <circle cx="80" cy="895" r="2.5" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- Right frost bushes -->
+  <g fill="#c8e4f0" opacity="0.6">
+    <ellipse cx="1860" cy="920" rx="40" ry="25"/>
+    <ellipse cx="1830" cy="930" rx="30" ry="20"/>
+    <ellipse cx="1890" cy="935" rx="25" ry="18"/>
+    <!-- Branch twigs -->
+    <path d="M1870,910 Q1865,880 1860,890" stroke="#b8dce8" stroke-width="2" fill="none"/>
+    <path d="M1850,915 Q1845,885 1840,895" stroke="#b8dce8" stroke-width="1.5" fill="none"/>
+    <circle cx="1860" cy="890" r="3" fill="#ffffff" opacity="0.7"/>
+    <circle cx="1840" cy="895" r="2.5" fill="#ffffff" opacity="0.7"/>
+  </g>
+
+  <!-- Small frost plants near left trees -->
+  <g stroke="#c8e0ec" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M220,860 Q225,830 230,840"/>
+    <path d="M235,865 Q240,835 245,845"/>
+    <path d="M250,862 Q255,832 260,842"/>
+    <circle cx="230" cy="840" r="2" fill="#ffffff" opacity="0.6" stroke="none"/>
+    <circle cx="245" cy="845" r="1.5" fill="#ffffff" opacity="0.6" stroke="none"/>
+    <circle cx="260" cy="842" r="2" fill="#ffffff" opacity="0.6" stroke="none"/>
+  </g>
+
+  <!-- Small frost plants near right trees -->
+  <g stroke="#c8e0ec" stroke-width="1.5" fill="none" opacity="0.5">
+    <path d="M1660,860 Q1655,830 1650,840"/>
+    <path d="M1645,865 Q1640,835 1635,845"/>
+    <path d="M1630,862 Q1625,832 1620,842"/>
+    <circle cx="1650" cy="840" r="2" fill="#ffffff" opacity="0.6" stroke="none"/>
+    <circle cx="1635" cy="845" r="1.5" fill="#ffffff" opacity="0.6" stroke="none"/>
+    <circle cx="1620" cy="842" r="2" fill="#ffffff" opacity="0.6" stroke="none"/>
+  </g>
+
+  <!-- ========== SNOWFLAKES / PARTICLES ========== -->
+  <!-- Large soft snowflakes -->
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="250" cy="180" r="3"/>
+    <circle cx="550" cy="120" r="2.5"/>
+    <circle cx="850" cy="200" r="3.5"/>
+    <circle cx="1150" cy="150" r="2"/>
+    <circle cx="1450" cy="220" r="3"/>
+    <circle cx="1750" cy="160" r="2.5"/>
+    <circle cx="350" cy="320" r="2"/>
+    <circle cx="650" cy="280" r="3"/>
+    <circle cx="950" cy="360" r="2.5"/>
+    <circle cx="1250" cy="300" r="2"/>
+    <circle cx="1550" cy="380" r="3"/>
+    <circle cx="1850" cy="320" r="2.5"/>
+    <circle cx="150" cy="450" r="3"/>
+    <circle cx="450" cy="420" r="2"/>
+    <circle cx="750" cy="480" r="3.5"/>
+    <circle cx="1050" cy="440" r="2.5"/>
+    <circle cx="1350" cy="500" r="2"/>
+    <circle cx="1650" cy="460" r="3"/>
+    <circle cx="1950" cy="520" r="2.5"/>
+    <circle cx="300" cy="580" r="2"/>
+    <circle cx="600" cy="540" r="3"/>
+    <circle cx="900" cy="600" r="2.5"/>
+    <circle cx="1200" cy="560" r="2"/>
+    <circle cx="1500" cy="620" r="3"/>
+    <circle cx="1800" cy="580" r="2.5"/>
+    <circle cx="100" cy="680" r="3"/>
+    <circle cx="400" cy="650" r="2"/>
+    <circle cx="700" cy="720" r="3.5"/>
+    <circle cx="1000" cy="680" r="2.5"/>
+    <circle cx="1300" cy="740" r="2"/>
+    <circle cx="1600" cy="700" r="3"/>
+    <circle cx="1900" cy="760" r="2.5"/>
+    <circle cx="200" cy="820" r="2"/>
+    <circle cx="500" cy="790" r="3"/>
+    <circle cx="800" cy="850" r="2.5"/>
+    <circle cx="1100" cy="810" r="2"/>
+    <circle cx="1400" cy="870" r="3"/>
+    <circle cx="1700" cy="830" r="2.5"/>
+  </g>
+
+  <!-- Tiny sparkle dots -->
+  <g fill="#ffffff" opacity="0.4">
+    <circle cx="180" cy="100" r="1.5"/>
+    <circle cx="420" cy="80" r="1"/>
+    <circle cx="720" cy="110" r="1.5"/>
+    <circle cx="1020" cy="70" r="1"/>
+    <circle cx="1320" cy="120" r="1.5"/>
+    <circle cx="1620" cy="90" r="1"/>
+    <circle cx="1920" cy="130" r="1.5"/>
+    <circle cx="280" cy="220" r="1"/>
+    <circle cx="580" cy="260" r="1.5"/>
+    <circle cx="880" cy="200" r="1"/>
+    <circle cx="1180" cy="250" r="1.5"/>
+    <circle cx="1480" cy="190" r="1"/>
+    <circle cx="1780" cy="240" r="1.5"/>
+    <circle cx="80" cy="360" r="1"/>
+    <circle cx="380" cy="340" r="1.5"/>
+    <circle cx="680" cy="390" r="1"/>
+    <circle cx="980" cy="350" r="1.5"/>
+    <circle cx="1280" cy="400" r="1"/>
+    <circle cx="1580" cy="370" r="1.5"/>
+    <circle cx="1880" cy="410" r="1"/>
+    <circle cx="220" cy="500" r="1.5"/>
+    <circle cx="520" cy="480" r="1"/>
+    <circle cx="820" cy="530" r="1.5"/>
+    <circle cx="1120" cy="490" r="1"/>
+    <circle cx="1420" cy="540" r="1.5"/>
+    <circle cx="1720" cy="510" r="1"/>
+    <circle cx="50" cy="620" r="1.5"/>
+    <circle cx="350" cy="600" r="1"/>
+    <circle cx="650" cy="650" r="1.5"/>
+    <circle cx="950" cy="610" r="1"/>
+    <circle cx="1250" cy="660" r="1.5"/>
+    <circle cx="1550" cy="630" r="1"/>
+    <circle cx="1850" cy="670" r="1.5"/>
+    <circle cx="180" cy="750" r="1"/>
+    <circle cx="480" cy="730" r="1.5"/>
+    <circle cx="780" cy="780" r="1"/>
+    <circle cx="1080" cy="740" r="1.5"/>
+    <circle cx="1380" cy="790" r="1"/>
+    <circle cx="1680" cy="760" r="1.5"/>
+    <circle cx="1980" cy="800" r="1"/>
+    <circle cx="320" cy="880" r="1.5"/>
+    <circle cx="620" cy="860" r="1"/>
+    <circle cx="920" cy="910" r="1.5"/>
+    <circle cx="1220" cy="870" r="1"/>
+    <circle cx="1520" cy="920" r="1.5"/>
+    <circle cx="1820" cy="890" r="1"/>
+  </g>
+
+  <!-- ========== ICICLES AT TOP EDGE (subtle) ========== -->
+  <g fill="#e0f0f5" opacity="0.4">
+    <path d="M0,0 L1920,0 L1920,15 Q1910,25 1900,15 Q1890,30 1880,15 Q1870,20 1860,15 Q1850,28 1840,15 Q1830,22 1820,15 Q1810,26 1800,15 Q1790,20 1780,15 Q1770,24 1760,15 Q1750,18 1740,15 Q1730,22 1720,15 Q1710,16 1700,15 Q1690,20 1680,15 Q1670,18 1660,15 Q1650,16 1640,15 Q1630,20 1620,15 Q1610,18 1600,15 Q1590,22 1580,15 Q1570,20 1560,15 Q1550,24 1540,15 Q1530,18 1520,15 Q1510,16 1500,15 Q1490,20 1480,15 Q1470,18 1460,15 Q1450,22 1440,15 Q1430,20 1420,15 Q1410,24 1400,15 Q1390,18 1380,15 Q1370,16 1360,15 Q1350,20 1340,15 Q1330,18 1320,15 Q1310,22 1300,15 Q1290,20 1280,15 Q1270,24 1260,15 Q1250,18 1240,15 Q1230,16 1220,15 Q1210,20 1200,15 Q1190,18 1180,15 Q1170,22 1160,15 Q1150,20 1140,15 Q1130,24 1120,15 Q1110,18 1100,15 Q1090,16 1080,15 Q1070,20 1060,15 Q1050,18 1040,15 Q1030,22 1020,15 Q1010,20 1000,15 Q990,24 980,15 Q970,18 960,15 Q950,16 940,15 Q930,20 920,15 Q910,18 900,15 Q890,22 880,15 Q870,20 860,15 Q850,24 840,15 Q830,18 820,15 Q810,16 800,15 Q790,20 780,15 Q770,18 760,15 Q750,22 740,15 Q730,20 720,15 Q710,24 700,15 Q690,18 680,15 Q670,16 660,15 Q650,20 640,15 Q630,18 620,15 Q610,22 600,15 Q590,20 580,15 Q570,24 560,15 Q550,18 540,15 Q530,16 520,15 Q510,20 500,15 Q490,18 480,15 Q470,22 460,15 Q450,20 440,15 Q430,24 420,15 Q410,18 400,15 Q390,16 380,15 Q370,20 360,15 Q350,18 340,15 Q330,22 320,15 Q310,20 300,15 Q290,24 280,15 Q270,18 260,15 Q250,16 240,15 Q230,20 220,15 Q210,18 200,15 Q190,22 180,15 Q170,20 160,15 Q150,24 140,15 Q130,18 120,15 Q110,16 100,15 Q90,20 80,15 Q70,18 60,15 Q50,22 40,15 Q30,20 20,15 Q10,24 0,15 Z"/>
+  </g>
+</svg>

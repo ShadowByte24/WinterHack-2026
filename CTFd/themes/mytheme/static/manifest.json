@@ -1,0 +1,173 @@
+{
+  "_clipboard-BfwoEetN.js": {
+    "file": "assets/clipboard-BfwoEetN.js",
+    "name": "clipboard",
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "_echarts-DMnUvCip.js": {
+    "file": "assets/echarts-DMnUvCip.js",
+    "name": "echarts"
+  },
+  "_index-3PlYvDYR.js": {
+    "file": "assets/index-3PlYvDYR.js",
+    "name": "index",
+    "imports": [
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "_userscore-D5_9JasN.js": {
+    "file": "assets/userscore-D5_9JasN.js",
+    "name": "userscore",
+    "imports": [
+      "assets/js/index.js",
+      "_index-3PlYvDYR.js"
+    ]
+  },
+  "assets/js/challenges.js": {
+    "file": "assets/challenges-CUVc4u9g.js",
+    "name": "challenges",
+    "src": "assets/js/challenges.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/color_mode_switcher.js": {
+    "file": "assets/color_mode_switcher-Dm29NPHo.js",
+    "name": "color_mode_switcher",
+    "src": "assets/js/color_mode_switcher.js",
+    "isEntry": true
+  },
+  "assets/js/index.js": {
+    "file": "assets/index-DsJWRZ6-.js",
+    "name": "index",
+    "src": "assets/js/index.js",
+    "isEntry": true
+  },
+  "assets/js/notifications.js": {
+    "file": "assets/notifications-DcIFBOiG.js",
+    "name": "notifications",
+    "src": "assets/js/notifications.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/page.js": {
+    "file": "assets/page-DaDw7Rnn.js",
+    "name": "page",
+    "src": "assets/js/page.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/scoreboard.js": {
+    "file": "assets/scoreboard-D1d97RxP.js",
+    "name": "scoreboard",
+    "src": "assets/js/scoreboard.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_index-3PlYvDYR.js",
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "assets/js/settings.js": {
+    "file": "assets/settings-NZB-Mk37.js",
+    "name": "settings",
+    "src": "assets/js/settings.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_clipboard-BfwoEetN.js"
+    ]
+  },
+  "assets/js/setup.js": {
+    "file": "assets/setup-BBBSO7ZH.js",
+    "name": "setup",
+    "src": "assets/js/setup.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/teams/list.js": {
+    "file": "assets/teams_list-DaDw7Rnn.js",
+    "name": "teams_list",
+    "src": "assets/js/teams/list.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/teams/private.js": {
+    "file": "assets/teams_private-CVCbfTay.js",
+    "name": "teams_private",
+    "src": "assets/js/teams/private.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_clipboard-BfwoEetN.js",
+      "_userscore-D5_9JasN.js",
+      "_index-3PlYvDYR.js",
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "assets/js/teams/public.js": {
+    "file": "assets/teams_public-XWCs0PH_.js",
+    "name": "teams_public",
+    "src": "assets/js/teams/public.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_userscore-D5_9JasN.js",
+      "_index-3PlYvDYR.js",
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "assets/js/users/list.js": {
+    "file": "assets/users_list-DaDw7Rnn.js",
+    "name": "users_list",
+    "src": "assets/js/users/list.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js"
+    ]
+  },
+  "assets/js/users/private.js": {
+    "file": "assets/users_private-DEqegoL1.js",
+    "name": "users_private",
+    "src": "assets/js/users/private.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_userscore-D5_9JasN.js",
+      "_index-3PlYvDYR.js",
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "assets/js/users/public.js": {
+    "file": "assets/users_public-BKMMijy6.js",
+    "name": "users_public",
+    "src": "assets/js/users/public.js",
+    "isEntry": true,
+    "imports": [
+      "assets/js/index.js",
+      "_userscore-D5_9JasN.js",
+      "_index-3PlYvDYR.js",
+      "_echarts-DMnUvCip.js"
+    ]
+  },
+  "assets/scss/main.scss": {
+    "file": "assets/main-vVMP8eaE.css",
+    "src": "assets/scss/main.scss",
+    "isEntry": true,
+    "name": "main",
+    "names": [
+      "main.css"
+    ]
+  }
+}
