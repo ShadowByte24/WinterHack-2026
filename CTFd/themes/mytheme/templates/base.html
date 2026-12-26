@@ -1,14 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html data-bs-theme="light">
 <head>
   <title>{{ title or Configs.ctf_name }}</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="{{ Configs.ctf_small_icon }}" type="image/x-icon">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   {{ meta | safe }}
 
@@ -16,11 +12,9 @@
     {{ Assets.css("assets/scss/main.scss") }}
   {% endblock %}
 
+  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=11">
+
   {{ Plugins.styles }}
-
-  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=3">
-
-  {{ Assets.js("assets/js/color_mode_switcher.js", type=None) }}
 
   <script type="text/javascript">
       window.init = {
@@ -43,11 +37,12 @@
       }
   </script>
 
-  {{ Configs.theme_header }}
+  {# The old "site-wide look" CSS pasted in the admin panel is now part of the theme, so skip it #}
+  {% if "site-wide look" not in (Configs.theme_header or "") %}{{ Configs.theme_header }}{% endif %}
 </head>
 <body>
-<div class="winter-bg"></div>
-<canvas id="snow-canvas"></canvas>
+<script>if (localStorage.getItem("snow") === "off") document.documentElement.classList.add("snow-off");</script>
+<div class="scene" aria-hidden="true"><div class="snow"></div></div>
 
 {% include "components/navbar.html" %}
 
@@ -73,8 +68,6 @@
 {% block scripts %}
   {{ Assets.js("assets/js/page.js") }}
 {% endblock %}
-
-<script src="{{ request.script_root }}/themes/mytheme/static/js/winterhack.js"></script>
 
 {{ Plugins.scripts }}
 

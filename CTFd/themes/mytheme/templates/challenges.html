@@ -34,37 +34,43 @@
         </div>
       </div>
 
-      <div x-show="loaded">
-        <template x-for="(category, idx) in getCategories()" :key="idx">
-          <div class="pt-5">
-            <div class="category-header mb-3">
-              <h3 x-text="category"></h3>
-            </div>
-
-            <div class="category-challenges d-flex flex-column">
-              <div class="challenges-row row">
-                <template x-for="(c, idx) in getChallenges(category)" :key="c.id">
-                  <div class="col-sm-6 col-md-4 col-lg-3 my-3">
-                    <button
-                        class="challenge-button btn btn-dark w-100 h-100"
-                        :class="[
-                          c.solved_by_me ? 'challenge-solved' : '',
-                          ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
-                        ];"
-                        :value="c.id" @click="loadChallenge(c.id)"
-                    >
-                      <div class="challenge-ribbon" x-show="c.solved_by_me">SOLVED</div>
-
-                      <div class="challenge-inner my-3">
-                        <p x-text="c.name"></p>
-                        <span x-text="c.value"></span>
-                      </div>
-                    </button>
-                  </div>
-                </template>
-              </div>
-            </div>
+      <div x-show="loaded" x-data="{ only: null, solved: list => list.filter(c => c.solved_by_me) }">
+        <div class="board-top" x-show="challenges.length">
+          <div class="board-filter" role="group" aria-label="{% trans %}Category{% endtrans %}">
+            <button type="button" :aria-pressed="!only" @click="only = null">{% trans %}All{% endtrans %}</button>
+            <template x-for="category in getCategories()" :key="category">
+              <button type="button" :aria-pressed="only === category" @click="only = category" x-text="category"></button>
+            </template>
           </div>
+          <p class="board-score">
+            <b x-text="solved(challenges).length"></b> of <span x-text="challenges.length"></span> solved
+          </p>
+        </div>
+
+        <template x-for="category in getCategories()" :key="category">
+          <section class="board-category" x-show="!only || only === category">
+            <div class="category-header">
+              <h3 x-text="category"></h3>
+              <span x-text="`${solved(getChallenges(category)).length} / ${getChallenges(category).length}`"></span>
+            </div>
+
+            <div class="board-grid">
+              <template x-for="c in getChallenges(category)" :key="c.id">
+                <button
+                    class="challenge-button"
+                    :class="[
+                      c.solved_by_me ? 'challenge-solved' : '',
+                      ...c.tags.map((tag) => `tag-${tag.value.replace(/ /g, '-')}`),
+                    ];"
+                    :value="c.id" @click="loadChallenge(c.id)"
+                >
+                  <span class="challenge-title" x-text="c.name"></span>
+                  <span class="challenge-points" x-text="c.value"></span>
+                  <span class="visually-hidden" x-show="c.solved_by_me">Solved</span>
+                </button>
+              </template>
+            </div>
+          </section>
         </template>
       </div>
     </div>

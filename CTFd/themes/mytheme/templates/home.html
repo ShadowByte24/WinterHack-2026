@@ -1,0 +1,84 @@
+{# Homepage. Fill in the links you have: empty ones stay hidden. #}
+{% set socials = {
+  "Discord": "",
+  "GitHub": "",
+  "X": "",
+  "Instagram": "",
+  "LinkedIn": "",
+  "Email": "",
+} %}
+{# Rules and Prizes only show up once those pages exist in Admin > Pages #}
+{% set pages = get_pages() | map(attribute="route") | list %}
+
+<header class="hero">
+  <p>InfoSecIITR presents</p>
+  <h1>Winter Hack CTF</h1>
+  <div id="clock" hidden>
+    <p id="clock-label"></p>
+    <div class="clock" role="timer">
+      <div><b></b><span>days</span></div>
+      <div><b></b><span>hours</span></div>
+      <div><b></b><span>minutes</span></div>
+      <div><b></b><span>seconds</span></div>
+    </div>
+  </div>
+  <div class="hero-actions">
+    {% if authed() %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('challenges.listing') }}">Open challenges</a>
+      <a class="btn btn-light btn-lg" href="{{ url_for('scoreboard.listing') }}">Scoreboard</a>
+    {% else %}
+      <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Register</a>
+      <a class="btn btn-light btn-lg" href="{{ url_for('auth.login') }}">Log in</a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="container">
+  <div class="sheet about">
+    <section>
+      <h2>How to play</h2>
+      <p>Register, then create a team or join one with its invite link. Solves count for the whole team.</p>
+      <p>There are challenges in web, crypto, pwn, rev, forensics and misc. Every flag you submit earns points, and the scoreboard updates live.</p>
+    </section>
+    <section>
+      <h2>Divisions</h2>
+      <p><b>Open</b> is LLM-assisted. It is the default, so there is nothing to change when you register.</p>
+      <p><b>Human-Led</b> is low-LLM. Opt in at registration if you want to play in this one.</p>
+    </section>
+    <section>
+      <h2>Play fair</h2>
+      <p>Be respectful. No DoS attacks, and no attacking the CTF infrastructure.</p>
+      {% if "rules" in pages %}<p><a href="{{ url_for('views.static_html', route='rules') }}">Read the full rules</a></p>{% endif %}
+      {% if "prizes" in pages %}<p><a href="{{ url_for('views.static_html', route='prizes') }}">See the prizes</a></p>{% endif %}
+    </section>
+    {% if socials.values() | select | list %}
+    <nav class="socials" aria-label="Social links">
+      {% for name, link in socials.items() if link %}<a href="{{ link }}">{{ name }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+(() => {
+  // Times come from Admin > Config > Start and End Time
+  const start = init.start * 1000, end = init.end * 1000;
+  if (!start) return;
+  const $ = id => document.getElementById(id);
+  const digits = document.querySelectorAll(".clock b");
+  const format = t => new Date(t).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  $("clock").hidden = false;
+
+  (function tick() {
+    const now = Date.now(), live = now >= start, over = end && now >= end;
+    const left = Math.max(0, Math.floor(((live ? end : start) - now) / 1000));
+    $("clock-label").textContent = over ? "That’s a wrap. Thanks for playing." : live ? "The CTF is live" + (end ? " until " + format(end) : "") : "Starts " + format(start) + ", your time";
+    document.querySelector(".clock").hidden = over || (live && !end);
+    [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60].forEach((v, i) => {
+      const text = String(Math.floor(v)).padStart(2, "0");
+      if (digits[i].textContent !== text) digits[i].textContent = text;
+    });
+    if (!over) setTimeout(tick, 1000 - now % 1000);
+  })();
+})();
+</script>

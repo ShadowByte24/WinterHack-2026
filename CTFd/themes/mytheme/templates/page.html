@@ -1,9 +1,13 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <div class="container">
-    {{ content | safe }}
-  </div>
+  {% if request.path == "/" %}
+    {% include "home.html" %}
+  {% else %}
+    <div class="container">
+      <div class="sheet page-content">{{ content | safe }}</div>
+    </div>
+  {% endif %}
 {% endblock %}
 
 {% block scripts %}

@@ -1,1117 +1,291 @@
-/* ============================================================
-   WinterHack CTF Theme — Complete Winter Wonderland Redesign
-   ============================================================ */
+/* WinterHack theme, loaded after CTFd's own CSS on every page.
+   A quiet, light look: one snowy forest stays behind everything, content sits on frosted white.
+   Photos are public domain (CC0). Forest: "Fog over the Snow Topped pines", Wikimedia Commons.
+   Ice and berries: rawpixel.com, through openverse.org.
+   To stay smooth: no backdrop-filter, and only transform is animated. */
 
-/* ------------------------------------------------------------------
-   1. CSS CUSTOM PROPERTIES — Winter Palette
-   ------------------------------------------------------------------ */
 :root,
-[data-bs-theme="light"],
-[data-bs-theme="dark"] {
-  --wh-icy-blue:     #B9D8E8;
-  --wh-pale-sky:     #DCECF3;
-  --wh-snow-white:   #F5FAFC;
-  --wh-frosted:      #E5F0F5;
-  --wh-muted-teal:   #A9CCD0;
-  --wh-deep-blue:    #385D76;
-  --wh-navy-text:    #2A4A5E;
-  --wh-border:       rgba(255, 255, 255, 0.55);
-  --wh-shadow:       rgba(56, 93, 118, 0.14);
+[data-bs-theme="light"] {
+  --ink: #1f3a45;
+  --soft: #38525d;
+  --teal: #2f6373;
+  --teal-dark: #244f5d;
+  --ribbon: #c4525a;
+  --frost: rgba(250, 252, 253, 0.91);
+  --frost-thin: rgba(246, 249, 251, 0.86);
+  --frost-head: rgba(214, 229, 236, 0.9);
+  --line: #cddde2;
 
-  --bs-body-color:   var(--wh-navy-text);
-  --bs-body-bg:      transparent;
-  --bs-heading-color: var(--wh-deep-blue);
-  --bs-primary:      var(--wh-deep-blue);
-  --bs-primary-rgb:  56, 93, 118;
-  --bs-info:         #6B9EB5;
-  --bs-info-rgb:     107, 158, 181;
-  --bs-link-color:   var(--wh-deep-blue);
-  --bs-link-hover-color: #1E3D52;
-
-  --font-heading:    "Playfair Display", Georgia, serif;
-  --font-body:       "Inter", system-ui, sans-serif;
+  --bs-body-bg: #c9d1d8;
+  --bs-body-color: var(--ink);
+  --bs-secondary-color: var(--soft);
+  --bs-border-color: var(--line);
+  --bs-primary-rgb: 47, 99, 115;
+  --bs-link-color: var(--teal);
+  --bs-link-color-rgb: 47, 99, 115;
+  --bs-link-hover-color: var(--ink);
+  --bs-link-hover-color-rgb: 31, 58, 69;
 }
 
-/* ------------------------------------------------------------------
-   2. BASE & BACKGROUND
-   ------------------------------------------------------------------ */
-html { scroll-behavior: smooth; }
+/* ---------- Forest and snow, fixed behind the page ---------- */
+.scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: url("../img/misty-firs.webp") center bottom / cover;
+}
+@media (max-aspect-ratio: 1/1) {
+  .scene { background-image: url("../img/misty-firs-tall.webp"); }
+}
+/* Falling snow: a far and a near layer, each a repeating tile that the graphics card slides down.
+   "translate" falls at a steady speed while "transform" drifts from side to side. */
+.snow { position: absolute; inset: 0; }
+.snow::before, .snow::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--tile)) -30px 0;
+  background-size: var(--tile);
+  will-change: transform, translate;
+  animation:
+    fall var(--fall) linear infinite,
+    drift var(--drift) ease-in-out infinite alternate;
+}
+.snow::before { --tile: 600px; --fall: 24s; --drift: 9s; background-image: url("../img/snow-far.webp"); }
+.snow::after { --tile: 900px; --fall: 17s; --drift: 7s; background-image: url("../img/snow-mid.webp"), url("../img/snow-near.webp"); }
+@keyframes fall { to { translate: 0 var(--tile); } }
+@keyframes drift { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
+.snow-off .snow { display: none; }
 
-body {
-  font-family: var(--font-body);
-  color: var(--wh-navy-text);
-  background: transparent !important;
-  min-height: 100vh;
-  overflow-x: hidden;
+/* ---------- Type ---------- */
+.jumbotron .container { font-family: inherit; }
+h1, h2, h3 { font-weight: 400; letter-spacing: 0.01em; }
+/* Keeps text that sits straight on the forest readable */
+.jumbotron, .hero { text-shadow: 0 0 14px rgba(255, 255, 255, 0.55); }
+.btn, .badge, .sheet h2 { text-shadow: none; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- Navbar ---------- */
+.navbar.bg-dark {
+  --bs-navbar-color: var(--ink);
+  --bs-navbar-hover-color: var(--teal);
+  --bs-navbar-active-color: var(--ink);
+  --bs-navbar-brand-color: var(--ink);
+  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-toggler-border-color: var(--line);
+  background-color: rgba(247, 250, 251, 0.94) !important;
+}
+.navbar-brand, .navbar .nav-link { font-weight: 700; }
+.navbar-toggler-icon { filter: invert(1); }
+.dropdown-menu { max-height: 70vh; overflow-y: auto; border-color: var(--line); border-radius: 10px; }
+
+/* ---------- Page titles ---------- */
+.jumbotron {
+  padding: 4.5rem 1rem 2.5rem;
+  margin-bottom: 0;
+  color: var(--ink);
+  background: none;
+}
+.jumbotron i.fas { color: var(--ink); }
+.jumbotron h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); overflow-wrap: anywhere; }
+
+/* ---------- Frosted panels ---------- */
+.sheet,
+form[method="post"][accept-charset],
+#score-graph,
+.nav-pills {
+  border-radius: 12px;
+  background: var(--frost);
+}
+.sheet,
+form[method="post"][accept-charset] { padding: clamp(1.4rem, 4vw, 2.5rem); }
+.page-content { margin-top: 5rem; }
+
+/* The footer sits on the dark trees */
+.footer small { color: #fff !important; text-shadow: 0 0 6px #0c1a1c, 0 0 2px #0c1a1c; }
+
+/* ---------- Homepage ---------- */
+.hero {
   display: flex;
   flex-direction: column;
-}
-
-main {
-  flex: 1 0 auto;
-}
-
-/* Fixed winter landscape background */
-.winter-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-image: url("../img/winter-bg.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-/* Soft atmospheric overlay for readability */
-.winter-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(220, 236, 243, 0.20) 0%,
-    rgba(220, 236, 243, 0.08) 40%,
-    rgba(220, 236, 243, 0.30) 100%
-  );
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------
-   3. TYPOGRAPHY
-   ------------------------------------------------------------------ */
-h1, h2, h3, h4, h5, h6,
-.jumbotron h1, .jumbotron h2, .jumbotron h3,
-.category-header h3 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--wh-deep-blue);
-  letter-spacing: 0.02em;
-}
-
-h1 { font-size: 2.75rem; }
-h2 { font-size: 2rem; }
-h3 { font-size: 1.5rem; }
-
-p, li, td, th, label, .form-label, .nav-link, a {
-  font-family: var(--font-body);
-}
-
-a {
-  color: var(--wh-deep-blue);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-a:hover { color: #1E3D52; }
-
-.text-muted   { color: #5A7A8E !important; }
-.text-danger  { color: #B85450 !important; }
-.text-secondary{ color: #5A7A8E !important; }
-.text-success { color: #4A8B6F !important; }
-
-/* ------------------------------------------------------------------
-   4. FROSTED GLASS — Visible & working everywhere
-   ------------------------------------------------------------------ */
-.frost-panel,
-.jumbotron,
-.form-panel,
-.content-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(229, 240, 245, 0.35) 100%
-  );
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 1.25rem;
-  box-shadow:
-    0 8px 32px var(--wh-shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  position: relative;
-}
-
-/* Visible ice-like top edge highlight */
-.frost-panel::before,
-.jumbotron::before,
-.form-panel::before,
-.content-panel::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 10%; right: 10%;
-  height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(255,255,255,0.9) 20%,
-    rgba(255,255,255,0.9) 80%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Frost corner accents — top-left */
-.frost-panel::after,
-.jumbotron::after,
-.form-panel::after,
-.content-panel::after {
-  content: "";
-  position: absolute;
-  top: -2px; left: -2px;
-  width: 50px; height: 50px;
-  border-radius: 1.25rem 0 0 0;
-  border-top: 2px solid rgba(255,255,255,0.7);
-  border-left: 2px solid rgba(255,255,255,0.5);
-  pointer-events: none;
-}
-
-/* Bottom-right frost corner */
-.frost-panel > *:last-child::before,
-.jumbotron > .container::before,
-.form-panel > *:last-child::before {
-  content: "";
-  position: absolute;
-  bottom: -2px; right: -2px;
-  width: 50px; height: 50px;
-  border-radius: 0 0 1.25rem 0;
-  border-bottom: 2px solid rgba(255,255,255,0.5);
-  border-right: 2px solid rgba(255,255,255,0.3);
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------
-   5. NAVIGATION
-   ------------------------------------------------------------------ */
-.navbar {
-  background: rgba(245, 250, 252, 0.65) !important;
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 2px 16px rgba(56, 93, 118, 0.08);
-  padding-top: 0.5rem;
-  padding-bottom: 0.5rem;
-}
-
-.navbar-dark {
-  --bs-navbar-color: var(--wh-deep-blue);
-  --bs-navbar-hover-color: #1E3D52;
-  --bs-navbar-active-color: var(--wh-deep-blue);
-  --bs-navbar-brand-color: var(--wh-deep-blue);
-  --bs-navbar-brand-hover-color: #1E3D52;
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23385D76' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-}
-
-.navbar-brand {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-}
-
-.nav-link {
-  font-weight: 500;
-  font-size: 0.88rem;
-  letter-spacing: 0.01em;
-  padding: 0.45rem 0.7rem !important;
-  border-radius: 0.6rem;
-  transition: background 0.25s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.nav-link:hover,
-.nav-link:focus {
-  background: rgba(185, 216, 232, 0.40);
-  color: #1E3D52;
-}
-
-/* Collapsed mobile menu */
-.navbar-collapse {
-  border-radius: 0.875rem;
-}
-
-@media (max-width: 991px) {
-  .navbar-collapse {
-    background: rgba(245, 250, 252, 0.95);
-    backdrop-filter: blur(20px);
-    padding: 1rem;
-    margin-top: 0.5rem;
-    box-shadow: 0 8px 32px rgba(56, 93, 118, 0.15);
-    border: 1px solid rgba(255,255,255,0.6);
-  }
-}
-
-/* Medium screens: hide text labels on right nav, show icons only */
-@media (max-width: 1199px) and (min-width: 992px) {
-  .navbar-nav.ms-md-auto .nav-link span.d-lg-inline {
-    display: none !important;
-  }
-  .navbar-nav.ms-md-auto .nav-link i {
-    margin-right: 0 !important;
-  }
-  .navbar-nav.ms-md-auto .nav-link {
-    padding: 0.45rem 0.5rem !important;
-  }
-}
-
-.dropdown-menu {
-  background: rgba(245, 250, 252, 0.95);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 0.875rem;
-  box-shadow: 0 12px 40px rgba(56, 93, 118, 0.15);
-}
-
-.dropdown-item {
-  color: var(--wh-deep-blue);
-  font-size: 0.9rem;
-  border-radius: 0.5rem;
-  margin: 0.15rem 0.5rem;
-  padding: 0.5rem 0.75rem;
-  width: auto;
-}
-.dropdown-item:hover,
-.dropdown-item:focus {
-  background: rgba(185, 216, 232, 0.40);
-  color: #1E3D52;
-}
-.dropdown-item.bg-primary {
-  background: var(--wh-deep-blue) !important;
-}
-
-/* ------------------------------------------------------------------
-   6. JUMBOTRON / PAGE HEADERS
-   ------------------------------------------------------------------ */
-.jumbotron {
-  color: var(--wh-deep-blue);
-  padding: 1.75rem 1.5rem;
-  margin-bottom: 1.5rem;
-  margin-top: 0.75rem;
+  align-items: center;
+  min-height: calc(100vh - 8rem);
+  min-height: calc(100svh - 8rem);
+  padding: clamp(3.5rem, 13vh, 8rem) 1rem 3rem;
   text-align: center;
 }
+.hero p { margin: 0; font-size: 1.1rem; }
+.hero h1 { margin: 0.4rem 0 1.6rem; font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: 1.1; }
+.clock { display: flex; justify-content: center; gap: clamp(1.1rem, 4vw, 2.4rem); margin: 0.8rem 0 2rem; }
+.clock[hidden] { display: none; }
+.clock b { display: block; min-width: 1.2em; font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.clock span { color: var(--soft); font-size: 0.9rem; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2rem 3rem; }
+.about h2 { font-size: 1.6rem; }
+.about p { margin-bottom: 0.7rem; }
+.socials { display: flex; flex-wrap: wrap; grid-column: 1 / -1; justify-content: center; gap: 0.5rem 1.6rem; }
 
-.jumbotron h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.25rem;
-}
-
-/* Decorative snowflake divider under headings */
-.jumbotron h1::after {
-  content: "❄";
-  display: block;
-  font-size: 1rem;
-  color: var(--wh-icy-blue);
-  margin-top: 0.4rem;
-  opacity: 0.7;
-}
-
-/* ------------------------------------------------------------------
-   7. CONTENT PANELS & EMPTY STATES
-   ------------------------------------------------------------------ */
-.form-panel {
-  padding: 2rem;
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-.content-panel {
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Empty state messages (e.g. "Scoreboard is empty") */
-h3.text-center,
-h2.text-center,
-h5.text-center,
-h6.text-center {
-  padding: 2rem 1.5rem;
-}
-
-/* Wrap bare text nodes inside containers */
-.container > h3,
-.container > h2,
-.container > p.lead,
-.container > .text-center:not(.table):not(.jumbotron) {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.35) 0%,
-    rgba(229, 240, 245, 0.25) 100%
-  );
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.50);
-  border-radius: 1rem;
-  box-shadow: 0 6px 24px var(--wh-shadow);
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-/* ------------------------------------------------------------------
-   8. TABLES — Frosted glass
-   ------------------------------------------------------------------ */
-.table {
-  background: rgba(255, 255, 255, 0.32);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 28px var(--wh-shadow);
-}
-
-.table thead th {
-  background: rgba(255, 255, 255, 0.50);
-  color: var(--wh-deep-blue);
-  font-weight: 600;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 1rem 1.25rem;
-}
-
-.table tbody td,
-.table tbody th {
-  color: var(--wh-navy-text);
-  border-color: rgba(255, 255, 255, 0.30);
-  padding: 0.85rem 1.25rem;
-  font-size: 0.95rem;
-  vertical-align: middle;
-}
-
-.table-striped tbody tr:nth-of-type(odd) {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
-.table-hover tbody tr:hover {
-  background-color: rgba(185, 216, 232, 0.22);
-}
-
-/* ------------------------------------------------------------------
-   9. CHALLENGE CARDS
-   ------------------------------------------------------------------ */
-.category-header {
-  text-align: center;
-  margin: 2.5rem 0 1.25rem;
-}
-
-.category-header h3 {
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--wh-deep-blue);
-  display: inline-block;
-  position: relative;
-  padding: 0 1.5rem;
-}
-
-.category-header h3::before,
-.category-header h3::after {
-  content: "❄";
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.7rem;
-  color: var(--wh-icy-blue);
-  opacity: 0.6;
-}
-.category-header h3::before { left: 0; }
-.category-header h3::after  { right: 0; }
-
-/* Challenge button / card */
-[data-bs-theme="light"] .challenge-button,
-[data-bs-theme="dark"] .challenge-button {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(229, 240, 245, 0.38) 100%
-  );
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    0 6px 24px rgba(56, 93, 118, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  color: var(--wh-deep-blue);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  min-height: 110px;
-}
-
-/* Visible top highlight on cards */
-[data-bs-theme="light"] .challenge-button::before,
-[data-bs-theme="dark"] .challenge-button::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 15%; right: 15%;
-  height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(255,255,255,0.9) 30%,
-    rgba(255,255,255,0.9) 70%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-/* Corner frost on cards */
-[data-bs-theme="light"] .challenge-button::after,
-[data-bs-theme="dark"] .challenge-button::after {
-  content: "";
-  position: absolute;
-  top: -1px; left: -1px;
-  width: 30px; height: 30px;
-  border-radius: 1rem 0 0 0;
-  border-top: 2px solid rgba(255,255,255,0.65);
-  border-left: 2px solid rgba(255,255,255,0.4);
-  pointer-events: none;
-}
-
-[data-bs-theme="light"] .challenge-button:hover,
-[data-bs-theme="dark"] .challenge-button:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 14px 36px rgba(56, 93, 118, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(229, 240, 245, 0.48) 100%
-  );
-}
-
-[data-bs-theme="light"] .challenge-button .challenge-inner p,
-[data-bs-theme="dark"] .challenge-button .challenge-inner p {
-  color: var(--wh-deep-blue);
-  font-weight: 600;
-  font-size: 0.95rem;
-  margin-bottom: 0.3rem;
-}
-
-[data-bs-theme="light"] .challenge-button .challenge-inner span,
-[data-bs-theme="dark"] .challenge-button .challenge-inner span {
-  color: #5A7A8E;
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-/* Lock icon for unsolved */
-.challenge-button:not(.challenge-solved) .challenge-inner::before {
-  content: "🔒";
-  display: block;
-  font-size: 0.7rem;
-  margin-bottom: 0.25rem;
-  opacity: 0.35;
-}
-
-/* ===== SOLVED CHALLENGE ===== */
-[data-bs-theme="light"] .challenge-button.challenge-solved,
-[data-bs-theme="dark"] .challenge-button.challenge-solved {
-  background: linear-gradient(
-    145deg,
-    rgba(229, 245, 237, 0.55) 0%,
-    rgba(200, 230, 215, 0.45) 100%
-  );
-  border-color: rgba(169, 204, 208, 0.55);
-}
-
-/* Solved ribbon */
-.challenge-button.challenge-solved .challenge-ribbon {
-  position: absolute;
-  top: 10px;
-  right: -26px;
-  width: 100px;
-  padding: 3px 0;
-  background: linear-gradient(135deg, #7BB89A 0%, #5A9A7A 100%);
-  color: #fff;
-  font-size: 0.6rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-align: center;
-  transform: rotate(35deg);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  z-index: 2;
-}
-
-.challenge-button.challenge-solved .challenge-ribbon::before {
-  content: "✓ ";
-}
-
-/* Checkmark icon on solved card */
-.challenge-button.challenge-solved .challenge-inner::before {
-  content: "✓";
-  display: block;
-  font-size: 0.75rem;
-  margin-bottom: 0.25rem;
-  color: #5A9A7A;
-  font-weight: 700;
-}
-
-[data-bs-theme="light"] .challenge-button.challenge-solved .challenge-inner p,
-[data-bs-theme="dark"] .challenge-button.challenge-solved .challenge-inner p {
-  color: #3D7A5A;
-}
-[data-bs-theme="light"] .challenge-button.challenge-solved .challenge-inner span,
-[data-bs-theme="dark"] .challenge-button.challenge-solved .challenge-inner span {
-  color: #5A9A7A;
-}
-
-/* ------------------------------------------------------------------
-   10. MODALS
-   ------------------------------------------------------------------ */
-.modal-content {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(229, 240, 245, 0.86) 100%
-  );
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    0 24px 64px rgba(56, 93, 118, 0.20),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  overflow: hidden;
-}
-
-.modal-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  padding: 1.25rem 1.5rem;
-}
-
-.modal-title, .modal-body, .modal-footer {
-  color: var(--wh-deep-blue);
-}
-
-.modal-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.btn-close {
-  filter: invert(30%) sepia(20%) saturate(800%) hue-rotate(160deg);
-}
-
-/* ------------------------------------------------------------------
-   11. NAV TABS & PILLS
-   ------------------------------------------------------------------ */
-.nav-tabs {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-}
-
-.nav-tabs .nav-link {
-  color: #6B8FA0;
-  font-weight: 500;
-  border: none;
-  border-bottom: 2px solid transparent;
-  padding: 0.75rem 1.25rem;
-  transition: all 0.2s ease;
-}
-
-.nav-tabs .nav-link:hover {
-  color: var(--wh-deep-blue);
-  border-bottom-color: rgba(185, 216, 232, 0.5);
-}
-
-.nav-tabs .nav-link.active {
-  color: var(--wh-deep-blue);
-  background: rgba(255, 255, 255, 0.35);
-  border-bottom-color: var(--wh-deep-blue);
-  font-weight: 600;
-}
-
-.nav-pills .nav-link {
-  color: #6B8FA0;
-  border-radius: 0.75rem;
-  padding: 0.6rem 1.25rem;
-  transition: all 0.2s ease;
-}
-
-.nav-pills .nav-link:hover {
-  background: rgba(185, 216, 232, 0.30);
-  color: var(--wh-deep-blue);
-}
-
-.nav-pills .nav-link.active {
-  background: var(--wh-deep-blue);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(56, 93, 118, 0.25);
-}
-
-/* ------------------------------------------------------------------
-   12. BUTTONS
-   ------------------------------------------------------------------ */
-.btn {
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  border-radius: 0.75rem;
-  padding: 0.6rem 1.4rem;
-  transition: all 0.25s ease;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--wh-deep-blue) 0%, #2A4A5E 100%);
-  border: none;
-  box-shadow: 0 4px 14px rgba(56, 93, 118, 0.3);
-}
-
-.btn-primary:hover {
-  background: linear-gradient(135deg, #2A4A5E 0%, #1E3D52 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(56, 93, 118, 0.35);
-}
-
-.btn-secondary {
-  background: rgba(107, 142, 160, 0.7);
-  border: none;
-  color: #fff;
-}
-
-.btn-secondary:hover {
-  background: rgba(90, 122, 142, 0.85);
-}
-
-.btn-info {
-  background: #6B9EB5;
-  border: none;
-  color: #fff;
-}
-
-.btn-info:hover {
-  background: #5A8EA5;
-}
-
-.btn-outline-secondary {
-  color: var(--wh-deep-blue);
-  border-color: rgba(56, 93, 118, 0.3);
-}
-
-.btn-outline-secondary:hover {
-  background: var(--wh-deep-blue);
-  border-color: var(--wh-deep-blue);
-  color: #fff;
-}
-
-.btn-success {
-  background: linear-gradient(135deg, #6AAF8A 0%, #4A8B6F 100%);
-  border: none;
-}
-
-.btn-danger {
-  background: linear-gradient(135deg, #C07070 0%, #A05050 100%);
-  border: none;
-}
-
-/* ------------------------------------------------------------------
-   13. BADGES
-   ------------------------------------------------------------------ */
-.badge {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 0.4em 0.7em;
-  border-radius: 0.5rem;
-}
-
-.badge.bg-primary {
-  background: linear-gradient(135deg, var(--wh-deep-blue) 0%, #2A4A5E 100%) !important;
-  box-shadow: 0 2px 6px rgba(56, 93, 118, 0.25);
-}
-
-.badge.bg-secondary {
-  background: rgba(107, 142, 160, 0.7) !important;
-}
-
-.badge.bg-info {
-  background: #6B9EB5 !important;
-  color: #fff;
-}
-
-.badge.bg-danger {
-  background: #B85450 !important;
-}
-
-.badge.bg-success {
-  background: #5A9A7A !important;
-}
-
-/* ------------------------------------------------------------------
-   14. FORM CONTROLS
-   ------------------------------------------------------------------ */
-.form-control,
-.form-select {
-  background: rgba(255, 255, 255, 0.60);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 0.75rem;
-  color: var(--wh-deep-blue);
+/* ---------- Challenge board ---------- */
+.board-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 2rem;
   padding: 0.7rem 1rem;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
+  border-radius: 12px;
+  background: var(--frost-thin);
+}
+.board-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem; }
+.board-filter button {
+  padding: 0.45rem 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  background: none;
+}
+.board-filter button:hover { background: rgba(47, 99, 115, 0.1); }
+.board-filter button[aria-pressed="true"] { color: #fff; background: var(--teal); }
+.board-score { margin: 0; }
+.board-category { padding-top: 2.6rem; }
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.3rem;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  background: var(--frost-thin);
+}
+.category-header h3 { margin: 0; font-size: 1.8rem; }
+.category-header span { color: var(--soft); }
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 1.6rem;
+}
+[data-bs-theme] .challenge-button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 128px;
+  padding: 1rem 1.2rem 1.7rem;
+  border: 0;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #d3e1e9 url("../img/ice.webp") center / cover;
+  box-shadow: 0 4px 14px rgba(12, 28, 32, 0.28);
+  transition: transform 0.15s;
+}
+[data-bs-theme] .challenge-button:hover { transform: translateY(-3px); }
+.challenge-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+.challenge-points { font-size: 1.05rem; }
+/* Solved: snow-capped berries */
+[data-bs-theme] .challenge-button.challenge-solved {
+  padding-right: 42%;
+  background: #eef4f6 url("../img/berries.webp") right center / cover no-repeat;
 }
 
+/* ---------- Challenge window ---------- */
+.modal-content { background: #fff; border: 0; border-radius: 14px; }
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--line);
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-color: var(--ink);
+  --bs-nav-tabs-link-active-border-color: transparent transparent var(--teal);
+  --bs-nav-tabs-link-hover-border-color: transparent;
+}
+.nav-tabs .nav-link { border-bottom-width: 2px; }
+.challenge-value { font-size: 1.4rem; }
+.challenge-desc { display: block; margin: 1rem 0; }
+[data-bs-theme] .challenge-submit { border-color: var(--teal); color: #fff; background: var(--teal); }
+[data-bs-theme] .challenge-submit:hover { border-color: var(--teal-dark); background: var(--teal-dark); }
+details { margin-bottom: 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+
+/* ---------- Buttons and forms ---------- */
+.btn { border-radius: 10px; }
+.btn-lg { padding: 0.65rem 1.7rem; font-size: 1.05rem; }
+.btn-primary {
+  --bs-btn-bg: var(--teal);
+  --bs-btn-border-color: var(--teal);
+  --bs-btn-hover-bg: var(--teal-dark);
+  --bs-btn-hover-border-color: var(--teal-dark);
+  --bs-btn-active-bg: var(--teal-dark);
+  --bs-btn-active-border-color: var(--teal-dark);
+  --bs-btn-disabled-bg: var(--teal);
+  --bs-btn-disabled-border-color: var(--teal);
+}
+.btn-light { --bs-btn-color: var(--ink); --bs-btn-bg: #fff; --bs-btn-border-color: #fff; }
+.form-control,
+.form-select { border-color: #b9cfd6; border-radius: 10px; background-color: #fff; }
 .form-control:focus,
-.form-select:focus {
-  background: rgba(255, 255, 255, 0.80);
-  border-color: var(--wh-icy-blue);
-  box-shadow: 0 0 0 0.2rem rgba(185, 216, 232, 0.45);
-  color: var(--wh-deep-blue);
-}
+.form-select:focus { border-color: var(--teal); background-color: #fff; box-shadow: 0 0 0 3px rgba(47, 99, 115, 0.2); }
 
-.form-control::placeholder {
-  color: #8AA4B2;
+/* ---------- Tables, tabs, graph ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--ink);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--ink);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.5);
+  --bs-table-border-color: rgba(63, 104, 120, 0.16);
+  overflow: hidden;
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--frost);
 }
+.table > thead > tr > * { padding-top: 0.85rem; padding-bottom: 0.85rem; background: var(--frost-head); }
+.table > tbody > tr > * { padding-top: 0.95rem !important; padding-bottom: 0.95rem !important; }
+.table > tbody > tr:last-child > * { border-bottom: 0; }
+.table a { color: var(--ink); font-weight: 700; }
+.table a:hover { color: var(--teal); }
+.nav-pills {
+  --bs-nav-pills-border-radius: 8px;
+  --bs-nav-pills-link-active-bg: var(--teal);
+  padding: 0.4rem;
+}
+#score-graph { margin-bottom: 1.5rem; padding: 1.2rem 0.5rem; }
 
-.form-label {
-  color: var(--wh-deep-blue);
-  font-weight: 500;
-  font-size: 0.9rem;
-  margin-bottom: 0.4rem;
+/* Section headings that sit straight on the photo, such as Members and Solves */
+main > .container h3:not(.category-header h3) {
+  display: table;
+  padding: 0.3rem 0.9rem;
+  border-radius: 10px;
+  background: var(--frost-thin);
+  font-size: 1.4rem;
 }
+main > .container h3.text-center { margin-inline: auto; }
 
-.form-text {
-  color: #6B8FA0;
+/* Tablets and small laptops: keep the whole menu on one line */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar > .container { max-width: none; }
+  .navbar .nav-link { padding-inline: 0.35rem !important; font-size: 0.94rem; }
 }
-
-.input-group-text {
-  background: rgba(255, 255, 255, 0.50);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: var(--wh-deep-blue);
-  border-radius: 0.75rem;
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar .d-lg-inline { font-size: 0; }
+  .navbar .d-lg-inline i { padding: 0 !important; font-size: 1rem; }
 }
-
-/* ------------------------------------------------------------------
-   15. ALERTS
-   ------------------------------------------------------------------ */
-.alert {
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(8px);
+@media (max-width: 575px) {
+  .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 0.9rem; }
+  [data-bs-theme] .challenge-button { min-height: 172px; padding: 0.9rem 0.7rem 1.5rem; }
+  /* Too narrow for text beside the berries, so they hang below it */
+  [data-bs-theme] .challenge-button.challenge-solved {
+    justify-content: flex-start;
+    min-height: 172px;
+    padding: 0.9rem 0.7rem 5rem;
+    background: linear-gradient(#eef4f6 41%, rgba(238, 244, 246, 0) 62%), #eef4f6 url("../img/berries.webp") right bottom / auto 104px no-repeat;
+  }
+  .challenge-title { font-size: 1rem; }
 }
-
-.alert-success {
-  background: rgba(106, 175, 138, 0.18);
-  color: #3D7A5A;
-  border-color: rgba(106, 175, 138, 0.3);
-}
-
-.alert-info {
-  background: rgba(107, 158, 181, 0.18);
-  color: #2A5A72;
-  border-color: rgba(107, 158, 181, 0.3);
-}
-
-.alert-danger {
-  background: rgba(184, 84, 80, 0.15);
-  color: #8A4040;
-  border-color: rgba(184, 84, 80, 0.25);
-}
-
-.alert-warning {
-  background: rgba(200, 170, 100, 0.15);
-  color: #7A6020;
-  border-color: rgba(200, 170, 100, 0.25);
-}
-
-/* ------------------------------------------------------------------
-   16. CARDS
-   ------------------------------------------------------------------ */
-.card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(229, 240, 245, 0.28) 100%
-  );
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
-  border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 28px rgba(56, 93, 118, 0.10);
-}
-
-.card-header {
-  background: rgba(255, 255, 255, 0.35);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-  color: var(--wh-deep-blue);
-  font-weight: 600;
-}
-
-.card-body {
-  color: var(--wh-navy-text);
-}
-
-/* ------------------------------------------------------------------
-   17. FOOTER
-   ------------------------------------------------------------------ */
-.footer {
-  background: rgba(245, 250, 252, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 1rem 0;
-  margin-top: auto;
-  flex-shrink: 0;
-}
-
-.footer a,
-.footer small {
-  color: #6B8FA0;
-  font-size: 0.8rem;
-}
-
-.footer a:hover {
-  color: var(--wh-deep-blue);
-}
-
-/* ------------------------------------------------------------------
-   18. CODE & PRE
-   ------------------------------------------------------------------ */
-code {
-  background: rgba(56, 93, 118, 0.06);
-  color: #B85450;
-  padding: 0.2em 0.45em;
-  border-radius: 0.4rem;
-  font-size: 0.88em;
-}
-
-pre {
-  background: rgba(56, 93, 118, 0.05);
-  padding: 1rem;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-/* ------------------------------------------------------------------
-   19. PROGRESS
-   ------------------------------------------------------------------ */
-.progress {
-  background: rgba(255, 255, 255, 0.40);
-  border-radius: 0.6rem;
-  height: 0.75rem;
-  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.progress-bar {
-  border-radius: 0.6rem;
-}
-
-.page-select {
-  background: rgba(255, 255, 255, 0.60);
-  color: var(--wh-deep-blue);
-  border-color: rgba(255, 255, 255, 0.55);
-  border-radius: 0.6rem;
-  padding: 0.4rem 0.8rem;
-}
-
-.spinner {
-  color: var(--wh-deep-blue);
-}
-
-/* Details / summary */
-details {
-  background: rgba(255, 255, 255, 0.30);
-  border-radius: 0.75rem;
-  padding: 1rem;
-  margin-bottom: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-summary {
-  color: var(--wh-deep-blue);
-  font-weight: 600;
-  cursor: pointer;
-  list-style: none;
-}
-summary::marker { display: none; }
-summary::before {
-  content: "▸ ";
-  color: var(--wh-icy-blue);
-}
-details[open] summary::before {
-  content: "▾ ";
-}
-
-/* ------------------------------------------------------------------
-   20. SCROLLBAR
-   ------------------------------------------------------------------ */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(185, 216, 232, 0.6);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(185, 216, 232, 0.9);
-}
-
-/* ------------------------------------------------------------------
-   21. LIST GROUPS & PAGINATION
-   ------------------------------------------------------------------ */
-.list-group-item {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: var(--wh-navy-text);
-}
-.list-group-item.active {
-  background: var(--wh-deep-blue);
-  border-color: var(--wh-deep-blue);
-}
-
-.pagination .page-link {
-  background: rgba(255, 255, 255, 0.35);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: var(--wh-deep-blue);
-  border-radius: 0.5rem;
-  margin: 0 0.15rem;
-}
-.pagination .page-link:hover {
-  background: rgba(185, 216, 232, 0.40);
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #1E3D52;
-}
-.pagination .page-item.active .page-link {
-  background: var(--wh-deep-blue);
-  border-color: var(--wh-deep-blue);
-}
-
-/* ------------------------------------------------------------------
-   22. Z-INDEX LAYERING & SNOW
-   ------------------------------------------------------------------ */
-.navbar,
-main,
-.footer,
-.modal,
-.dropdown-menu {
-  position: relative;
-  z-index: 2;
-}
-
-#snow-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------
-   23. REDUCED MOTION
-   ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  #snow-canvas {
-    display: none !important;
-  }
-  .challenge-button,
-  .btn, .nav-link, a {
-    transition: none !important;
-  }
-  .challenge-button:hover {
-    transform: none !important;
-  }
-}
-
-/* ------------------------------------------------------------------
-   24. MOBILE
-   ------------------------------------------------------------------ */
-@media (max-width: 768px) {
-  .jumbotron {
-    padding: 1.25rem 1rem;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
-  }
-  .jumbotron h1 {
-    font-size: 1.75rem;
-  }
-  .category-header h3 {
-    font-size: 1.25rem;
-    letter-spacing: 0.1em;
-  }
-  .table {
-    font-size: 0.85rem;
-  }
-  .table thead th,
-  .table tbody td,
-  .table tbody th {
-    padding: 0.6rem 0.75rem;
-  }
-  [data-bs-theme="light"] .challenge-button,
-  [data-bs-theme="dark"] .challenge-button {
-    min-height: 95px;
-  }
-  .navbar-brand {
-    font-size: 1.1rem;
-  }
-  .form-panel,
-  .content-panel,
-  main .container > form,
-  main .container > .row:only-child {
-    padding: 1.25rem;
-  }
-}
-
-/* ------------------------------------------------------------------
-   25. SCOREBOARD GRAPH
-   ------------------------------------------------------------------ */
-#score-graph {
-  background: rgba(255, 255, 255, 0.20);
-  backdrop-filter: blur(10px);
-  border-radius: 1rem;
-  padding: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-/* ------------------------------------------------------------------
-   26. COMPACT, SQUARE HEADER AND FOOTER
-   Overrides CTFd's sticky-footer and jumbotron rules.
-   ------------------------------------------------------------------ */
-main {
-  margin-bottom: 0;
-}
-
-.jumbotron {
-  padding: 0.75rem 1rem;
-  margin: 0 0 1.25rem;
-  border-radius: 0;
-  border-width: 0 0 1px;
-}
-
-.jumbotron h1 {
-  font-size: 1.9rem;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.jumbotron h1::after {
-  font-size: 0.75rem;
-  line-height: 1;
-  margin-top: 0.2rem;
-}
-
-/* remove the corner accents that showed as stray lines */
-.jumbotron::after,
-.jumbotron > .container::before {
-  content: none;
-}
-
-.footer {
-  position: relative;
-  bottom: auto;
-  height: auto;
-  line-height: 1.2;
-  padding: 0.5rem 0;
-  margin-top: 1.5rem;
-  border-radius: 0;
-  z-index: 2;
+  .snow::before, .snow::after { animation: fall calc(var(--fall) * 2) linear infinite; }
+  [data-bs-theme] .challenge-button { transition: none; }
 }
