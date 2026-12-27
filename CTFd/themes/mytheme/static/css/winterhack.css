@@ -47,7 +47,8 @@ html { scroll-padding-top: 6.5rem; }
   overflow: hidden;
   background: url("../img/outside.webp") center / cover;
 }
-#frost { position: absolute; inset: 0; width: 100%; height: 100%; }
+#frost { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+#frost.ready { opacity: 1; }
 /* Out-of-focus lights that slowly brighten and dim in turn */
 .glow::before, .glow::after { content: ""; position: absolute; inset: 0; background: url("../img/glow-a.webp") center / cover; animation: breathe 6s ease-in-out infinite alternate; }
 .glow::after { background-image: url("../img/glow-b.webp"); animation-duration: 8s; animation-direction: alternate-reverse; }
@@ -72,7 +73,6 @@ html { scroll-padding-top: 6.5rem; }
 @keyframes fall { to { translate: 0 var(--tile); } }
 @keyframes drift { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
 @keyframes breathe { from { opacity: 0.25; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes glint { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
 
 /* ---------- Type ---------- */
@@ -157,9 +157,6 @@ form[method="post"][accept-charset],
   background: linear-gradient(#ffffff, var(--paper) 45%, #e4eef4);
   box-shadow: var(--shadow);
 }
-.sheet,
-form[method="post"][accept-charset],
-.board-category { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 .sheet::before,
 form[method="post"][accept-charset]::before,
 #score-graph::before,
@@ -201,9 +198,6 @@ form[method="post"][accept-charset] { padding: clamp(3rem, 5vw, 3.4rem) clamp(1.
 }
 .hero p { margin: 0; font-size: 1.15rem; }
 .hero h1 { margin: 0.3rem 0 1.4rem; font-size: clamp(2rem, 5.9vw, 4.7rem); line-height: 1.05; letter-spacing: -0.025em; }
-.hero .container > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-.hero .container > :nth-child(2) { animation-delay: 0.1s; }
-.hero .container > :nth-child(n + 3) { animation-delay: 0.2s; }
 .clock { display: flex; justify-content: center; gap: 0.7rem; margin: 0.9rem 0 1.7rem; text-align: center; text-shadow: none; }
 .clock[hidden] { display: none; }
 .clock div { min-width: 5.2rem; padding: 0.8rem 0.6rem 0.65rem; border: 1px solid rgba(205, 230, 245, 0.4); border-radius: 16px; background: rgba(12, 32, 48, 0.8); }
@@ -214,8 +208,6 @@ form[method="post"][accept-charset] { padding: clamp(3rem, 5vw, 3.4rem) clamp(1.
 .home h2 { font-size: 1.35rem; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2.4rem 1.8rem; margin-bottom: 3.2rem; }
 .steps p { margin: 0; }
-.steps > :nth-child(2) { animation-delay: 0.1s; }
-.steps > :nth-child(3) { animation-delay: 0.2s; }
 .about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 2rem 2.6rem; }
 .about ul { padding-left: 1.1rem; }
 .about li { margin-bottom: 0.45rem; }
@@ -383,7 +375,9 @@ main > .container h3:not(.category-header h3, .sheet h3) {
 main > .container h3.text-center { margin-inline: auto; }
 
 /* ---------- Footer ---------- */
-html { position: static; }
+html { position: static; background: var(--bs-body-bg); }
+body { background: none; transition: opacity 0.35s; }
+.loading body { opacity: 0; }
 body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; }
 main { flex: 1; margin: 0; padding: 0; }
 .footer { position: static; z-index: auto; height: auto; margin-top: 4rem; padding: 1.4rem 0; line-height: 1.5; color: #fff; background: rgba(10, 28, 43, 0.94); }
@@ -405,9 +399,8 @@ main { flex: 1; margin: 0; padding: 0; }
   [data-bs-theme] .challenge-button { padding-inline: 0.6rem; }
   .challenge-title { font-size: 1rem; }
 }
-/* Calmer for people who ask for less motion: slower snow, nothing slides in */
+/* Calmer for people who ask for less motion: slower snow, cards stay still */
 @media (prefers-reduced-motion: reduce) {
   .snow::before, .snow::after { animation: fall calc(var(--fall) * 2) linear infinite; }
-  .sheet, form[method="post"][accept-charset], .board-category, .hero .container > * { animation: none; }
-  [data-bs-theme] .challenge-button, .challenge-button::before { transition: none; }
+  .sheet, form[method="post"][accept-charset], .board-category,   [data-bs-theme] .challenge-button, .challenge-button::before { transition: none; }
 }

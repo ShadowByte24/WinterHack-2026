@@ -6,7 +6,7 @@
   const images = { wide: new Image(), tall: new Image() };
   const MELT = 300, STAY = 1400, FREEZE = 5200, LIFE = MELT + STAY + FREEZE, MAX_SPOTS = 120;
   const spots = [];
-  let frost, size, scale = 1, growFrom = 0, running = false;
+  let frost, size, scale = 1, running = false;
 
   // A soft round patch used to rub the frost away
   const patch = document.createElement("canvas");
@@ -34,13 +34,6 @@
     ctx.drawImage(frost, (w - fw) / 2, (h - fh) / 2, fw, fh);
     ctx.globalCompositeOperation = "destination-out";
 
-    // First visit: the frost grows in from the edges
-    const grown = growFrom ? Math.max(0, now - growFrom) / 3200 : 1;
-    if (grown < 1) {
-      const open = 2.4 * (1 - grown) ** 1.6;
-      rub(w / 2, h / 2, w * open, h * open, Math.min(1, (1 - grown) * 3));
-    }
-
     while (spots.length && now - spots[0].time > LIFE) spots.shift();
     for (const spot of spots) {
       const age = Math.max(0, now - spot.time);
@@ -49,7 +42,7 @@
       rub(spot.x, spot.y, r, r, melted);
     }
 
-    running = spots.length > 0 || grown < 1;
+    running = spots.length > 0;
     if (running) requestAnimationFrame(draw);
   }
 
@@ -83,10 +76,7 @@
   }
 
   images.wide.onload = images.tall.onload = () => {
-    if (!sessionStorage.getItem("frosted")) {
-      sessionStorage.setItem("frosted", "1");
-      growFrom = performance.now();
-    }
+    canvas.classList.add("ready");
     wake();
   };
   addEventListener("pointermove", e => e.pointerType === "mouse" && melt(e.clientX, e.clientY), { passive: true });

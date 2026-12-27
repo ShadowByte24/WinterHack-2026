@@ -36,7 +36,7 @@
         {% for page in Plugins.user_menu_pages if page.route not in fixed %}
           {{ item(page.route, page.title, page.link_target) }}
         {% endfor %}
-        {% if Configs.account_visibility != 'admins' %}
+        {% if authed() and Configs.account_visibility != 'admins' %}
           {{ item(url_for('users.listing'), _("Users")) }}
           {% if Configs.user_mode == 'teams' %}{{ item(url_for('teams.listing'), _("Teams")) }}{% endif %}
           {% if Configs.score_visibility != 'admins' %}{{ item(url_for('scoreboard.listing'), _("Scoreboard")) }}{% endif %}

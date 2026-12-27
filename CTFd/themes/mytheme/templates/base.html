@@ -8,11 +8,38 @@
 
   {{ meta | safe }}
 
+  {# Load the artwork at the same time as the CSS and show the page in one go, after 2 seconds at the latest #}
+  <link rel="preload" href="{{ request.script_root }}/themes/mytheme/static/webfonts/archivo-wide.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (page => {
+      // Later pages have everything in the browser cache already
+      if (sessionStorage.getItem("loaded")) return;
+      const show = () => {
+        page.classList.remove("loading");
+        sessionStorage.setItem("loaded", "1");
+      };
+      const load = name => {
+        const image = new Image();
+        image.src = "{{ request.script_root }}/themes/mytheme/static/img/" + name + ".webp";
+        return image.decode().catch(() => {});
+      };
+      const fonts = new Promise(done => addEventListener("DOMContentLoaded", () =>
+        Promise.all(['700 1em "Archivo Wide"', "1em Lato", "700 1em Lato"].map(font => document.fonts.load(font))).then(done, done)
+      ));
+      page.classList.add("loading");
+      setTimeout(show, 2000);
+      Promise.all([
+        fonts,
+        ...[innerWidth > innerHeight ? "window-wide" : "window-tall", "outside", "ledge", "glow-a", "glow-b", "snow-far", "snow-mid"].map(load),
+      ]).then(show);
+    })(document.documentElement);
+  </script>
+
   {% block stylesheets %}
     {{ Assets.css("assets/scss/main.scss") }}
   {% endblock %}
 
-  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=17">
+  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=18">
 
   {{ Plugins.styles }}
 
@@ -51,7 +78,7 @@
       data-tall="{{ request.script_root }}/themes/mytheme/static/img/window-tall.webp"
   ></canvas>
 </div>
-<script defer src="{{ request.script_root }}/themes/mytheme/static/js/window-frost.js?v=1"></script>
+<script defer src="{{ request.script_root }}/themes/mytheme/static/js/window-frost.js?v=2"></script>
 
 {% include "components/navbar.html" %}
 

@@ -61,7 +61,6 @@
     </section>
     <section>
       <h2>Prizes</h2>
-      <p>₹8,000, ₹4,000 and ₹3,000 for the top three first-year teams. Interviews for first- and second-year teams.</p>
       <a class="btn btn-light" href="{{ request.script_root }}/prizes">See the prizes</a>
     </section>
     <section>
@@ -92,7 +91,7 @@
   (function tick() {
     const now = Date.now(), live = now >= start, over = end && now >= end;
     const left = Math.max(0, Math.floor(((live ? end : start) - now) / 1000));
-    $("clock-label").textContent = over ? "That’s a wrap. Thanks for playing." : live ? "The CTF is live" + (end ? " until " + format(end) : "") : "Starts " + format(start) + ", your time";
+    $("clock-label").textContent = over ? "That’s a wrap. Thanks for playing." : live ? "The CTF is live" + (end ? " until " + format(end) : "") : "Starts in";
     document.querySelector(".clock").hidden = over || (live && !end);
     [left / 86400, left / 3600 % 24, left / 60 % 60, left % 60].forEach((v, i) => {
       const text = String(Math.floor(v)).padStart(2, "0");
