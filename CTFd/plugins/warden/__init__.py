@@ -67,6 +67,9 @@ def _after_request(response):
     except Exception:
         log.exception("warden: after_request hook failed for %s", request.path)
         db.session.rollback()
+    if response.mimetype == "text/event-stream":
+        # Open notification tabs would otherwise each keep a database connection
+        db.session.close()
     return response
 
 

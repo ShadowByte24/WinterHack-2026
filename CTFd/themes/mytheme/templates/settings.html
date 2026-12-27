@@ -59,12 +59,14 @@
                 <hr>
 
                 <div class="mb-3">
-                  <b>{{ form.confirm.label(class="form-label") }}</b>
+                  <b><label class="form-label" for="{{ form.confirm.id }}">Current password</label></b>
                   {{ form.confirm(class="form-control") }}
+                  <small class="form-text">Needed to change your email or password. A new email has to be confirmed again.</small>
                 </div>
                 <div class="mb-3">
-                  <b>{{ form.password.label(class="form-label") }}</b>
+                  <b><label class="form-label" for="{{ form.password.id }}">New password</label></b>
                   {{ form.password(class="form-control") }}
+                  <small class="form-text">Leave empty to keep your current one.</small>
                 </div>
 
                 <hr>

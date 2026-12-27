@@ -9,7 +9,7 @@ from CTFd.api.v1.schemas import (
     APIDetailedSuccessResponse,
     PaginatedAPIListSuccessResponse,
 )
-from CTFd.cache import clear_challenges, clear_standings, clear_user_session
+from CTFd.cache import cache, clear_challenges, clear_standings, clear_user_session
 from CTFd.constants import RawEnum
 from CTFd.models import (
     Awards,
@@ -25,13 +25,13 @@ from CTFd.schemas.awards import AwardSchema
 from CTFd.schemas.submissions import SubmissionSchema
 from CTFd.schemas.users import UserSchema
 from CTFd.utils.challenges import get_submissions_for_user_id_for_challenge_id
-from CTFd.utils.config import get_config, get_mail_provider
+from CTFd.utils.config import can_send_mail, get_config, get_mail_provider
 from CTFd.utils.decorators import admins_only, authed_only, ratelimit_from_config
 from CTFd.utils.decorators.visibility import (
     check_account_visibility,
     check_score_visibility,
 )
-from CTFd.utils.email import sendmail, user_created_notification
+from CTFd.utils.email import sendmail, user_created_notification, verify_email_address
 from CTFd.utils.helpers.models import build_model_filters
 from CTFd.utils.security.auth import update_user
 from CTFd.utils.user import (
@@ -331,6 +331,7 @@ class UserPrivate(Resource):
     )
     def patch(self):
         user = get_current_user()
+        old_email = user.email
         data = request.get_json()
         schema = UserSchema(view="self", instance=user, partial=True)
         response = schema.load(data)
@@ -341,6 +342,19 @@ class UserPrivate(Resource):
 
         # Update user's session for the new session hash
         update_user(user)
+
+        # A new address has to be confirmed again, so send the email right away (5 per hour)
+        if (
+            user.email != old_email
+            and not user.verified
+            and get_config("verify_emails")
+            and can_send_mail()
+        ):
+            key = f"email_change_{user.id}"
+            sent = int(cache.get(key) or 0)
+            if sent < 5:
+                cache.set(key, sent + 1, timeout=3600)
+                verify_email_address(user.email)
 
         response = schema.dump(response.data)
         db.session.close()

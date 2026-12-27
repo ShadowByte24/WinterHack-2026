@@ -99,12 +99,19 @@ def confirm(data=None):
     if data is None:
         if request.method == "POST":
             # User wants to resend their confirmation email
-            email.verify_email_address(user.email)
+            sent, _ = email.verify_email_address(user.email)
             log(
                 "registrations",
                 format="[{date}] {ip} - {name} initiated a confirmation email resend",
                 name=user.name,
             )
+            if not sent:
+                return render_template(
+                    "confirm.html",
+                    errors=[
+                        "We couldn't send the email. Please try again in a few minutes or contact an admin"
+                    ],
+                )
             return render_template(
                 "confirm.html", infos=[f"Confirmation email sent to {user.email}!"]
             )
@@ -396,10 +403,10 @@ def register():
 
             login_user(user)
 
-            if request.args.get("next") and validators.is_safe_url(
-                request.args.get("next")
-            ):
-                return redirect(request.args.get("next"))
+            # Team invite links arrive with ?next=, which must not skip the emails below
+            next_url = request.args.get("next")
+            if not next_url or not validators.is_safe_url(next_url):
+                next_url = None
 
             if config.can_send_mail() and get_config(
                 "verify_emails"
@@ -412,7 +419,7 @@ def register():
                 )
                 email.verify_email_address(user.email)
                 db.session.close()
-                return redirect(url_for("auth.confirm"))
+                return redirect(next_url or url_for("auth.confirm"))
             else:  # Don't care about confirming users
                 if (
                     config.can_send_mail()
@@ -426,6 +433,9 @@ def register():
             email=user.email,
         )
         db.session.close()
+
+        if next_url:
+            return redirect(next_url)
 
         if is_teams_mode():
             return redirect(url_for("teams.private"))
