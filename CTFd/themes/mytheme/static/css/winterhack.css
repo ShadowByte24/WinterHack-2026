@@ -210,7 +210,6 @@ form[method="post"][accept-charset] { padding: clamp(3rem, 5vw, 3.4rem) clamp(1.
 .clock b { display: block; color: var(--glow); font-size: 1.9rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .clock span { font-size: 0.85rem; }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
-.hero .hint { position: absolute; right: 1rem; bottom: 1.6rem; left: 1rem; width: fit-content; margin-inline: auto; padding: 0.4rem 1.1rem; border-radius: 12px; background: rgba(12, 32, 48, 0.8); font-size: 1rem; text-wrap: balance; text-shadow: none; animation: rise 1.2s ease-out 2.4s backwards; }
 .home { padding-top: 4.4rem; }
 .home h2 { font-size: 1.35rem; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2.4rem 1.8rem; margin-bottom: 3.2rem; }
@@ -409,6 +408,6 @@ main { flex: 1; margin: 0; padding: 0; }
 /* Calmer for people who ask for less motion: slower snow, nothing slides in */
 @media (prefers-reduced-motion: reduce) {
   .snow::before, .snow::after { animation: fall calc(var(--fall) * 2) linear infinite; }
-  .sheet, form[method="post"][accept-charset], .board-category, .hero .container > *, .hero .hint { animation: none; }
+  .sheet, form[method="post"][accept-charset], .board-category, .hero .container > * { animation: none; }
   [data-bs-theme] .challenge-button, .challenge-button::before { transition: none; }
 }
