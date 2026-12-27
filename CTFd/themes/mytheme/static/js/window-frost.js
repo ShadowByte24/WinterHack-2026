@@ -75,10 +75,12 @@
     wake();
   }
 
+  // Draw straight away and tell base.html, which then shows the page and the frost together
   images.wide.onload = images.tall.onload = () => {
-    canvas.classList.add("ready");
-    wake();
+    if (frost.width) draw(performance.now());
+    dispatchEvent(new Event("frost-drawn"));
   };
+  images.wide.onerror = images.tall.onerror = () => dispatchEvent(new Event("frost-drawn"));
   addEventListener("pointermove", e => e.pointerType === "mouse" && melt(e.clientX, e.clientY), { passive: true });
   for (const type of ["touchstart", "touchmove"]) {
     addEventListener(type, e => melt(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
