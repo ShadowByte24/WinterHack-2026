@@ -3,6 +3,9 @@
 {% block content %}
   {% if request.path == "/" %}
     {% include "home.html" %}
+  {% elif 'text-page' in content %}
+    {# Rules and Prizes bring their own header and panels #}
+    {{ content | safe }}
   {% else %}
     <div class="container">
       <div class="sheet page-content">{{ content | safe }}</div>

@@ -1,7 +1,3 @@
-{% extends "base.html" %}
-
-{% block content %}
-{% import "links.html" as links %}
 <header class="jumbotron text-center">
   <h1>Rules</h1>
   <p>How we expect everyone to behave, and how much AI is okay.</p>
@@ -71,7 +67,6 @@
     <h2>Write-ups</h2>
     <ul>
       <li>Within <b>30 minutes</b> of solving a challenge, your team must submit a write-up that shows how you solved it. Submit it as a <b>secret GitHub Gist</b> link, and do not use public links while the CTF is live.</li>
-      <li>If you are unable to access GitHub Gist, post the write-up in a Discord ticket and submit the <b>Discord message link</b> (via <b>Copy Message Link</b>) instead.</li>
       <li>Including solve scripts, notes, and screenshots is strongly encouraged and helps verify your solve faster.</li>
       <li>Organizers review submissions and may audit top-performing or flagged teams during or after the event. If more explanation or evidence is needed, the team will be notified via a Discord announcement and must open a ticket within <b>30 minutes</b> to provide a clear walkthrough. Keep your solve scripts, notes, and screenshots until final results are announced.</li>
       <li>Failure to submit a valid, accessible write-up in time, failure to open a ticket within 30 minutes of an audit notice, or suspected use of prohibited AI tools may lead to disqualification at the organizers’ discretion.</li>
@@ -81,7 +76,6 @@
 
   <section class="sheet" id="contact">
     <h2>Contact</h2>
-    <p>You can connect with us through our <a href="{{ links.discord }}">Discord</a>.</p>
+    <p>You can connect with us through our <a href="https://discord.gg/tBqPkypd6">Discord</a>.</p>
   </section>
 </div>
-{% endblock %}

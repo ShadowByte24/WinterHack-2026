@@ -1,19 +1,31 @@
-from flask import Blueprint, render_template
+from pathlib import Path
 
-blueprint = Blueprint("winterhack", __name__)
+from sqlalchemy.exc import IntegrityError
 
+from CTFd.cache import clear_pages
+from CTFd.models import Pages, db
 
-@blueprint.route("/rules")
-def rules():
-    """Public, no login needed. The text is in the theme: templates/rules.html"""
-    return render_template("rules.html", title="Rules")
-
-
-@blueprint.route("/prizes")
-def prizes():
-    """Public, no login needed. The text is in the theme: templates/prizes.html"""
-    return render_template("prizes.html", title="Prizes")
+PAGES = {"rules": "Rules", "prizes": "Prizes"}
 
 
 def load(app):
-    app.register_blueprint(blueprint)
+    """
+    Put the Rules and Prizes pages in Admin > Pages, where they can be edited.
+
+    The files in pages/ are only the first version. A page that already exists is
+    never changed. To get the first version back, delete the page and restart CTFd.
+    """
+    if app.config["TESTING"]:
+        return
+
+    for route, title in PAGES.items():
+        if Pages.query.filter_by(route=route).first():
+            continue
+        content = (Path(__file__).parent / "pages" / f"{route}.html").read_text("utf-8")
+        db.session.add(Pages(title=title, route=route, content=content, format="html"))
+        try:
+            db.session.commit()
+        except IntegrityError:
+            # Another worker was faster
+            db.session.rollback()
+    clear_pages()
