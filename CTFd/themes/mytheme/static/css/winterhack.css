@@ -185,6 +185,13 @@ form[method="post"][accept-charset] { padding: clamp(3rem, 5vw, 3.4rem) clamp(1.
 .callout { padding: 1rem 1.2rem; border-radius: 16px; background: #ffeccb; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; margin: 1.2rem 0; }
 
+.narrow { max-width: 640px; margin-inline: auto; }
+
+/* Text straight on the frozen window is light, text on a panel is dark */
+main { --bs-secondary-color: #d6e6f0; color: #fff; }
+.sheet, .note, .table, .card, .alert, .modal-content, .nav-pills, .board-top, .board-category, #score-graph,
+form[method="post"][accept-charset] { --bs-secondary-color: var(--soft); color: var(--ink); }
+
 /* ---------- Homepage ---------- */
 .hero {
   position: relative;

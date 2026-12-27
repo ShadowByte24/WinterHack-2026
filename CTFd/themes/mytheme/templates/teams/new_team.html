@@ -13,7 +13,7 @@
 
         {% with form = Forms.teams.TeamRegisterForm() %}
           {% from "macros/forms.html" import render_extra_fields %}
-          <form method="POST">
+          <form method="POST" class="sheet">
             <div class="mb-3">
               <b>{{ form.name.label(class="form-label") }}</b>
               {{ form.name(class="form-control") }}

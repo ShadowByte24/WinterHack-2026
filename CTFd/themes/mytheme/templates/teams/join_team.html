@@ -12,7 +12,7 @@
         {% include "components/errors.html" %}
 
         {% with form = Forms.teams.TeamJoinForm() %}
-          <form method="POST">
+          <form method="POST" class="sheet">
             <div class="mb-3">
               {{ form.name.label(class="form-label") }}
               {{ form.name(class="form-control") }}
