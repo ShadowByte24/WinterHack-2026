@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
-  {% if request.path == "/" %}
+  {% if 'class="hero"' in content %}
+    {{ content | safe }}
     {% include "home.html" %}
   {% elif 'text-page' in content %}
     {# Rules and Prizes bring their own header and panels #}
