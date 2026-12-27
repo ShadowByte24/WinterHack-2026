@@ -1,0 +1,5 @@
+# Turns on HTTPS. Put the Cloudflare origin certificate and key in conf/nginx/certs/ as
+# origin.pem and origin.key, and copy this file there as https.conf.
+listen 443 ssl;
+ssl_certificate /etc/nginx/certs/origin.pem;
+ssl_certificate_key /etc/nginx/certs/origin.key;

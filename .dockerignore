@@ -4,6 +4,8 @@ CTFd/uploads
 CTFd/*.db
 CTFd/uploads/**/*
 .ctfd_secret_key
+.env
+conf/nginx/certs
 .flaskenv
 .data
 .git

@@ -1,16 +1,15 @@
 {# Homepage. Fill in the links you have: empty ones stay hidden. #}
 {% set socials = {
-  "Discord": "",
   "GitHub": "",
   "X": "",
   "Instagram": "",
   "LinkedIn": "",
   "Email": "",
 } %}
-{# Rules and Prizes only show up once those pages exist in Admin > Pages #}
-{% set pages = get_pages() | map(attribute="route") | list %}
+{% import "links.html" as links %}
 
 <header class="hero">
+<div class="container">
   <p>InfoSecIITR presents</p>
   <h1>Winter Hack CTF</h1>
   <div id="clock" hidden>
@@ -31,25 +30,45 @@
       <a class="btn btn-light btn-lg" href="{{ url_for('auth.login') }}">Log in</a>
     {% endif %}
   </div>
+</div>
+  <p class="hint">The window is frozen. Move across it to melt the frost.</p>
 </header>
 
-<div class="container">
+<div class="container home">
+  <div class="steps">
+    <section class="sheet">
+      <h2>Make a team</h2>
+      <p>Register with your @iitr.ac.in email, then create a team of up to 4 or join one with its invite code.</p>
+    </section>
+    <section class="sheet">
+      <h2>Solve challenges</h2>
+      <p>Web, crypto, pwn, rev, forensics and misc. Every flag you submit earns points for your team.</p>
+    </section>
+    <section class="sheet">
+      <h2>Climb the board</h2>
+      <p>The scoreboard updates live. Your profile keeps every solve and your hit rate.</p>
+    </section>
+  </div>
+
   <div class="sheet about">
     <section>
-      <h2>How to play</h2>
-      <p>Register, then create a team or join one with its invite link. Solves count for the whole team.</p>
-      <p>There are challenges in web, crypto, pwn, rev, forensics and misc. Every flag you submit earns points, and the scoreboard updates live.</p>
+      <h2>Before you play</h2>
+      <ul>
+        <li>Be respectful. No DoS attacks and no attacking the CTF infrastructure.</li>
+        <li>The challenges are simple and made for learning, so please don’t use AI to solve them.</li>
+        <li>Submit a write-up as a secret GitHub Gist within 1 hour of solving a challenge.</li>
+      </ul>
+      <a class="btn btn-primary" href="{{ request.script_root }}/rules">Read the rules</a>
     </section>
     <section>
-      <h2>Divisions</h2>
-      <p><b>Open</b> is LLM-assisted. It is the default, so there is nothing to change when you register.</p>
-      <p><b>Human-Led</b> is low-LLM. Opt in at registration if you want to play in this one.</p>
+      <h2>Prizes</h2>
+      <p>₹8,000, ₹4,000 and ₹3,000 for the top three first-year teams. Interviews for first- and second-year teams.</p>
+      <a class="btn btn-light" href="{{ request.script_root }}/prizes">See the prizes</a>
     </section>
     <section>
-      <h2>Play fair</h2>
-      <p>Be respectful. No DoS attacks, and no attacking the CTF infrastructure.</p>
-      {% if "rules" in pages %}<p><a href="{{ url_for('views.static_html', route='rules') }}">Read the full rules</a></p>{% endif %}
-      {% if "prizes" in pages %}<p><a href="{{ url_for('views.static_html', route='prizes') }}">See the prizes</a></p>{% endif %}
+      <h2>Contact</h2>
+      <p>Questions, or need a hand? Reach the organizers on our <a href="{{ links.discord }}">Discord</a>.</p>
+      <a class="btn btn-light" href="{{ links.discord }}">Join the Discord</a>
     </section>
     {% if socials.values() | select | list %}
     <nav class="socials" aria-label="Social links">
@@ -57,6 +76,8 @@
     </nav>
     {% endif %}
   </div>
+
+  <p class="cheer">Happy Hacking!</p>
 </div>
 
 <script>

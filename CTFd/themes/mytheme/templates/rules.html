@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% import "links.html" as links %}
+<header class="jumbotron text-center">
+  <h1>Rules</h1>
+  <p>How we expect everyone to behave, and how much AI is okay.</p>
+</header>
+
+<div class="container text-page">
+  <nav class="jump" aria-label="On this page">
+    <a href="#who-can-play">Who can play</a>
+    <a href="#conduct">Code of Conduct</a>
+    <a href="#ai-policy">AI policy</a>
+    <a href="#write-ups">Write-ups</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="sheet" id="who-can-play">
+    <h2>Who can play</h2>
+    <ul>
+      <li>WinterHack is only for <b>IIT Roorkee students</b>. Register with your <b>@iitr.ac.in</b> email.</li>
+      <li>Teams can have up to <b>4 members</b>.</li>
+      <li>There is one division, with the same rules for everyone.</li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="conduct">
+    <h2>Code of Conduct</h2>
+    <p>All participants are expected to be familiar with and adhere to this Code of Conduct. In the event that a participant fails to adhere to this code, the WinterHack CTF admins reserve the right to take appropriate action, including issuing a warning or expulsion from the CTF.</p>
+    <h3>Expected behaviors</h3>
+    <ul>
+      <li>Treat others with respect and dignity.</li>
+      <li>Treat everyone fairly, without engaging in unfair or illegal discrimination.</li>
+      <li>Refrain from using foul language, displaying anti-social behavior, or engaging in discriminatory actions that may offend others.</li>
+      <li>Avoid any activity or behavior that could bring InfoSecIITR into disrepute.</li>
+      <li>Refrain from conducting any form of Denial of Service (DoS) attacks that may prevent other teams from accessing the CTF.</li>
+      <li>Refrain from attacking the CTF infrastructure.</li>
+    </ul>
+  </section>
+
+  <section class="sheet" id="ai-policy">
+    <h2>AI policy</h2>
+    <p class="callout"><b>Please don’t use AI to solve challenges.</b> These are simple challenges made for learning, and you will get much more out of them by working through them yourself.</p>
+    <p>The same rules apply to every team, unless a specific challenge description explicitly states otherwise.</p>
+    <div class="cards">
+      <div class="note allowed">
+        <h3>Allowed</h3>
+        <ul>
+          <li>Asking about general concepts not tied to a specific challenge.</li>
+          <li>Generating small helper code snippets you fully understand (e.g., a basic TCP client, not an exploit).</li>
+          <li>Using LLMs as a smarter search engine (CLI flags, tool syntax, documentation) or to sanity-check your understanding of a general technique.</li>
+          <li>Using traditional non-AI security tooling (e.g., Ghidra, IDA, debuggers, Z3/SAT/SMT solvers, angr, symbolic execution).</li>
+        </ul>
+      </div>
+      <div class="note prohibited">
+        <h3>Prohibited</h3>
+        <ul>
+          <li>Feeding challenge code, handouts, or problem descriptions into an LLM.</li>
+          <li>Running autonomous or agentic tools (e.g., Codex, Claude Code, Copilot agent mode) on challenge files.</li>
+          <li>Leaving inline AI IDE autocompletion (e.g., GitHub Copilot, Cursor) active on challenge files.</li>
+          <li>Giving an LLM a high-level summary of a challenge and asking it to solve or guide the solution.</li>
+        </ul>
+      </div>
+    </div>
+    <p><b>Automatic AI summaries</b> in browsers or search engines (e.g., Google AI Overviews) are not a violation if ignored, but interactively prompting or continuing conversations with them regarding a challenge is prohibited.</p>
+  </section>
+
+  <section class="sheet" id="write-ups">
+    <h2>Write-ups</h2>
+    <ul>
+      <li>Within <b>1 hour</b> of solving a challenge, your team must submit a write-up that shows how you solved it. Submit it as a <b>secret GitHub Gist</b> link, and do not use public links while the CTF is live.</li>
+      <li>If you are unable to access GitHub Gist, post the write-up in a Discord ticket and submit the <b>Discord message link</b> (via <b>Copy Message Link</b>) instead.</li>
+      <li>Including solve scripts, notes, and screenshots is strongly encouraged and helps verify your solve faster.</li>
+      <li>Organizers review submissions and may audit top-performing or flagged teams during or after the event. If more explanation or evidence is needed, the team will be notified via a Discord announcement and must open a ticket within <b>30 minutes</b> to provide a clear walkthrough. Keep your solve scripts, notes, and screenshots until final results are announced.</li>
+      <li>Failure to submit a valid, accessible write-up in time, failure to open a ticket within 30 minutes of an audit notice, or suspected use of prohibited AI tools may lead to disqualification at the organizers’ discretion.</li>
+    </ul>
+    <p>Publishing solutions publicly during the event, infrastructure abuse, or other severe rule violations may lead to disqualification. All organizer decisions are final.</p>
+  </section>
+
+  <section class="sheet" id="contact">
+    <h2>Contact</h2>
+    <p>You can connect with us through our <a href="{{ links.discord }}">Discord</a>.</p>
+  </section>
+</div>
+{% endblock %}

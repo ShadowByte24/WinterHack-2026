@@ -13,6 +13,11 @@ services:
       - ACCESS_LOG=-
       - ERROR_LOG=-
       - REVERSE_PROXY=true
+      # Mail settings come from the .env file, see .env.example
+      - MAIL_PROVIDER=${MAIL_PROVIDER:-}
+      - MAIL_SERVER=${MAIL_SERVER:-}
+      - MAIL_PORT=${MAIL_PORT:-}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-}
     volumes:
       - .data/CTFd/logs:/var/log/CTFd
       - .data/CTFd/uploads:/var/uploads
@@ -42,8 +47,10 @@ services:
     restart: always
     volumes:
       - ./conf/nginx/http.conf:/etc/nginx/nginx.conf
+      - ./conf/nginx/certs:/etc/nginx/certs:ro
     ports:
       - 80:80
+      - 443:443
     depends_on:
       - ctfd
 

@@ -74,6 +74,7 @@ CTFd/static/uploads
 CTFd/uploads
 .data/
 .ctfd_secret_key
+.env
 *.db
 *.log
 *.log.*
@@ -86,10 +87,13 @@ CTFd/plugins/*
 !CTFd/plugins/challenges/
 !CTFd/plugins/dynamic_challenges/
 !CTFd/plugins/flags/
+!CTFd/plugins/warden/
+!CTFd/plugins/winterhack/
 !CTFd/plugins/*.py
 
 # non-default themes
 CTFd/themes/*
+!CTFd/themes/mytheme/
 !CTFd/themes/admin/
 !CTFd/themes/core/
 !CTFd/themes/core-deprecated/

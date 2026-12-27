@@ -12,7 +12,7 @@
     {{ Assets.css("assets/scss/main.scss") }}
   {% endblock %}
 
-  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=11">
+  <link rel="stylesheet" href="{{ request.script_root }}/themes/mytheme/static/css/winterhack.css?v=17">
 
   {{ Plugins.styles }}
 
@@ -42,7 +42,16 @@
 </head>
 <body>
 <script>if (localStorage.getItem("snow") === "off") document.documentElement.classList.add("snow-off");</script>
-<div class="scene" aria-hidden="true"><div class="snow"></div></div>
+<div class="scene" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="snow"></div>
+  <canvas
+      id="frost"
+      data-wide="{{ request.script_root }}/themes/mytheme/static/img/window-wide.webp"
+      data-tall="{{ request.script_root }}/themes/mytheme/static/img/window-tall.webp"
+  ></canvas>
+</div>
+<script defer src="{{ request.script_root }}/themes/mytheme/static/js/window-frost.js?v=1"></script>
 
 {% include "components/navbar.html" %}
 
@@ -54,12 +63,11 @@
 {% include "components/snackbar.html" %}
 
 <footer class="footer">
-  <div class="container text-center">
-    <a href="https://ctfd.io" class="text-secondary">
-      <small class="text-muted">
-        {% trans %}Powered by CTFd{% endtrans %}
-      </small>
-    </a>
+  {% import "links.html" as links %}
+  <div class="container">
+    <b><i class="fas fa-snowflake"></i> {{ Configs.ctf_name }}</b>
+    <a href="{{ links.discord }}">Discord</a>
+    <a href="https://ctfd.io">{% trans %}Powered by CTFd{% endtrans %}</a>
   </div>
 </footer>
 

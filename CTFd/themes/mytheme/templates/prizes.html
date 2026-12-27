@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% import "links.html" as links %}
+<header class="jumbotron text-center">
+  <h1>Prizes</h1>
+  <p>Cash prizes for first-year teams, and interviews for first- and second-year teams.</p>
+</header>
+
+<div class="container text-page">
+  <ol class="podium">
+    {% for place, amount in [("1st", "₹8,000"), ("2nd", "₹4,000"), ("3rd", "₹3,000")] %}
+    <li class="sheet">
+      <span>{{ place }} prize</span>
+      <b>{{ amount }}</b>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <section class="sheet">
+    <h2>Who can win what</h2>
+    <div class="cards">
+      <div class="note">
+        <h3>First-year teams</h3>
+        <p>Eligible for the cash prizes and for interviews.</p>
+      </div>
+      <div class="note">
+        <h3>Second-year teams</h3>
+        <p>Eligible for interviews.</p>
+      </div>
+    </div>
+    <p>Read the <a href="{{ request.script_root }}/rules">rules</a> before you play. Questions? Ask on our <a href="{{ links.discord }}">Discord</a>.</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,33 +1,43 @@
 /* WinterHack theme, loaded after CTFd's own CSS on every page.
-   A quiet, light look: one snowy forest stays behind everything, content sits on frosted white.
-   Photos are public domain (CC0). Forest: "Fog over the Snow Topped pines", Wikimedia Commons.
-   Ice and berries: rawpixel.com, through openverse.org.
-   To stay smooth: no backdrop-filter, and only transform is animated. */
+   The page is a frozen window: frost ferns on the glass, blurred lights and snow outside.
+   js/window-frost.js melts the frost under the pointer. Boxes and the menu carry a ledge of snow and icicles.
+   The artwork was generated for this site. Headings: Archivo (SIL Open Font License).
+   To stay smooth: no backdrop-filter, and only transform, translate, scale and opacity are animated. */
+
+@font-face {
+  font-family: "Archivo Wide";
+  src: url("../webfonts/archivo-wide.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
 
 :root,
 [data-bs-theme="light"] {
-  --ink: #1f3a45;
-  --soft: #38525d;
-  --teal: #2f6373;
-  --teal-dark: #244f5d;
-  --ribbon: #c4525a;
-  --frost: rgba(250, 252, 253, 0.91);
-  --frost-thin: rgba(246, 249, 251, 0.86);
-  --frost-head: rgba(214, 229, 236, 0.9);
-  --line: #cddde2;
+  --ink: #13283c;
+  --soft: #49617a;
+  --night: #16324a;
+  --blue: #1d5f91;
+  --paper: #f3f8fb;
+  --ice: #dfeaf2;
+  --line: #c6d6e2;
+  --glow: #ffd596;
+  --glow-deep: #fbbd68;
+  --shadow: 0 14px 34px rgba(6, 20, 32, 0.28);
+  --wide: "Archivo Wide", "Lato", sans-serif;
 
-  --bs-body-bg: #c9d1d8;
+  --bs-body-bg: #2b4d66;
   --bs-body-color: var(--ink);
   --bs-secondary-color: var(--soft);
   --bs-border-color: var(--line);
-  --bs-primary-rgb: 47, 99, 115;
-  --bs-link-color: var(--teal);
-  --bs-link-color-rgb: 47, 99, 115;
+  --bs-primary-rgb: 29, 95, 145;
+  --bs-link-color: var(--blue);
+  --bs-link-color-rgb: 29, 95, 145;
   --bs-link-hover-color: var(--ink);
-  --bs-link-hover-color-rgb: 31, 58, 69;
+  --bs-link-hover-color-rgb: 19, 40, 60;
 }
+html { scroll-padding-top: 6.5rem; }
 
-/* ---------- Forest and snow, fixed behind the page ---------- */
+/* ---------- The frozen window, fixed behind the page ---------- */
 .scene {
   position: fixed;
   z-index: -1;
@@ -35,11 +45,13 @@
   height: 100vh;
   height: 100lvh;
   overflow: hidden;
-  background: url("../img/misty-firs.webp") center bottom / cover;
+  background: url("../img/outside.webp") center / cover;
 }
-@media (max-aspect-ratio: 1/1) {
-  .scene { background-image: url("../img/misty-firs-tall.webp"); }
-}
+#frost { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Out-of-focus lights that slowly brighten and dim in turn */
+.glow::before, .glow::after { content: ""; position: absolute; inset: 0; background: url("../img/glow-a.webp") center / cover; animation: breathe 6s ease-in-out infinite alternate; }
+.glow::after { background-image: url("../img/glow-b.webp"); animation-duration: 8s; animation-direction: alternate-reverse; }
+
 /* Falling snow: a far and a near layer, each a repeating tile that the graphics card slides down.
    "translate" falls at a steady speed while "transform" drifts from side to side. */
 .snow { position: absolute; inset: 0; }
@@ -55,178 +67,286 @@
 }
 .snow::before { --tile: 600px; --fall: 24s; --drift: 9s; background-image: url("../img/snow-far.webp"); }
 .snow::after { --tile: 900px; --fall: 17s; --drift: 7s; background-image: url("../img/snow-mid.webp"), url("../img/snow-near.webp"); }
+.snow-off .snow { display: none; }
+
 @keyframes fall { to { translate: 0 var(--tile); } }
 @keyframes drift { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
-.snow-off .snow { display: none; }
+@keyframes breathe { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes glint { 0%, 70% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
 
 /* ---------- Type ---------- */
 .jumbotron .container { font-family: inherit; }
-h1, h2, h3 { font-weight: 400; letter-spacing: 0.01em; }
-/* Keeps text that sits straight on the forest readable */
-.jumbotron, .hero { text-shadow: 0 0 14px rgba(255, 255, 255, 0.55); }
-.btn, .badge, .sheet h2 { text-shadow: none; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+h1, h2, h3, h4, h5, .navbar-brand, .clock b, .footer b { font-family: var(--wide); letter-spacing: -0.01em; }
+h1, h2, h3 { font-weight: 700; }
+b, strong { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--glow-deep); outline-offset: 2px; }
 
-/* ---------- Navbar ---------- */
+/* ---------- Menu ---------- */
 .navbar.bg-dark {
-  --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--teal);
+  --bs-navbar-color: #dcebf5;
+  --bs-navbar-hover-color: #fff;
   --bs-navbar-active-color: var(--ink);
-  --bs-navbar-brand-color: var(--ink);
-  --bs-navbar-brand-hover-color: var(--ink);
-  --bs-navbar-toggler-border-color: var(--line);
-  background-color: rgba(247, 250, 251, 0.94) !important;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: transparent;
+  top: 1rem;
+  width: min(1296px, 100% - 1.6rem);
+  margin-inline: auto;
+  padding: 0.85rem 0.5rem 0.45rem;
+  border: 1px solid rgba(205, 230, 245, 0.35);
+  border-radius: 18px;
+  background: linear-gradient(rgba(38, 74, 101, 0.95), rgba(17, 41, 61, 0.96)) !important;
+  box-shadow: 0 10px 28px rgba(6, 20, 32, 0.35);
 }
-.navbar-brand, .navbar .nav-link { font-weight: 700; }
-.navbar-toggler-icon { filter: invert(1); }
-.dropdown-menu { max-height: 70vh; overflow-y: auto; border-color: var(--line); border-radius: 10px; }
-
-/* ---------- Page titles ---------- */
-.jumbotron {
-  padding: 4.5rem 1rem 2.5rem;
-  margin-bottom: 0;
-  color: var(--ink);
-  background: none;
+.navbar::before, .navbar::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -8px;
+  left: -8px;
+  height: 58px;
+  border: solid transparent;
+  border-width: 0 34px;
+  border-image: url("../img/ledge.webp") 0 80 fill / 0 34px / 0 round;
+  pointer-events: none;
 }
-.jumbotron i.fas { color: var(--ink); }
-.jumbotron h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.1rem); overflow-wrap: anywhere; }
+.navbar::before { top: -13px; clip-path: inset(0 0 58%); }
+.navbar::after { top: calc(100% - 27px); right: 6px; left: 6px; clip-path: inset(46% 0 0); }
+.navbar > .container { max-width: none; }
+.navbar-brand { margin-right: 1.2rem; font-size: 1.12rem; font-weight: 700; }
+.navbar-brand i { margin-right: 0.35rem; color: #bfe3f7; }
+.navbar .nav-link { padding: 0.45rem 0.9rem !important; border-radius: 11px; font-weight: 700; }
+.navbar .nav-link:hover { background: rgba(255, 255, 255, 0.12); }
+.navbar .nav-link.active { background: #fff; }
+.nav-label { margin-left: 0.55rem; }
+.nav-cta .nav-link, .nav-cta .nav-link:hover { color: var(--ink); background: var(--glow); }
+.badge-notification { margin-left: 0.2rem; }
+.dropdown-menu { max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+@media (min-width: 992px) {
+  .navbar-nav { gap: 0.15rem; }
+  .nav-side .nav-link { padding-inline: 0.65rem !important; }
+  .nav-side .nav-text .nav-link { padding-inline: 1rem !important; }
+  .nav-side > :not(.nav-text) .nav-label { display: none; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar .nav-link { padding-inline: 0.6rem !important; font-size: 0.95rem; }
+  .nav-side .nav-link { padding-inline: 0.42rem !important; }
+  .navbar-brand { margin-right: 0.5rem; font-size: 1rem; }
+}
+@media (max-width: 991px) {
+  .navbar-collapse { max-height: calc(100vh - 7rem); overflow-y: auto; padding: 0.6rem 0 0.4rem; }
+}
 
-/* ---------- Frosted panels ---------- */
+/* ---------- Page titles, written on the sky ---------- */
+.jumbotron { padding: 8rem 1rem 2.8rem; margin-bottom: 0; color: #fff; background: none; }
+.jumbotron, .hero { text-shadow: 0 2px 18px rgba(6, 20, 32, 0.55); }
+.jumbotron .btn, .jumbotron .badge, .hero .btn { text-shadow: none; }
+.jumbotron i.fas, .jumbotron a:not(.btn) { color: #fff; }
+.jumbotron p { text-wrap: balance; max-width: 34rem; margin: 0.6rem auto 0; font-size: 1.12rem; }
+.jumbotron h1 { margin: 0; font-size: clamp(2.2rem, 5.4vw, 3.4rem); line-height: 1.12; overflow-wrap: anywhere; }
+
+/* ---------- Ice panels with snow and icicles on top ---------- */
 .sheet,
 form[method="post"][accept-charset],
 #score-graph,
-.nav-pills {
-  border-radius: 12px;
-  background: var(--frost);
+.board-category {
+  position: relative;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  background: linear-gradient(#ffffff, var(--paper) 45%, #e4eef4);
+  box-shadow: var(--shadow);
 }
 .sheet,
-form[method="post"][accept-charset] { padding: clamp(1.4rem, 4vw, 2.5rem); }
-.page-content { margin-top: 5rem; }
-
-/* The footer sits on the dark trees */
-.footer small { color: #fff !important; text-shadow: 0 0 6px #0c1a1c, 0 0 2px #0c1a1c; }
+form[method="post"][accept-charset],
+.board-category { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.sheet::before,
+form[method="post"][accept-charset]::before,
+#score-graph::before,
+.board-category::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -17px;
+  right: -9px;
+  left: -9px;
+  height: 58px;
+  border: solid transparent;
+  border-width: 0 34px;
+  border-image: url("../img/ledge.webp") 0 80 fill / 0 34px / 0 round;
+  filter: drop-shadow(0 3px 3px rgba(20, 60, 90, 0.3));
+  pointer-events: none;
+}
+.sheet,
+form[method="post"][accept-charset] { padding: clamp(3rem, 5vw, 3.4rem) clamp(1.4rem, 4vw, 2.6rem) clamp(1.7rem, 4vw, 2.4rem); }
+.page-content { margin-top: 8rem; }
+.note { padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.note h3 { font-size: 1.1rem; }
+.note > :last-child { margin-bottom: 0; }
+.note.allowed { border-top: 4px solid #4f9d86; }
+.note.prohibited { border-top: 4px solid #cf6679; }
+.callout { padding: 1rem 1.2rem; border-radius: 16px; background: #ffeccb; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem; margin: 1.2rem 0; }
 
 /* ---------- Homepage ---------- */
 .hero {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  min-height: calc(100vh - 8rem);
-  min-height: calc(100svh - 8rem);
-  padding: clamp(3.5rem, 13vh, 8rem) 1rem 3rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7rem 0 5rem;
   text-align: center;
+  color: #fff;
 }
-.hero p { margin: 0; font-size: 1.1rem; }
-.hero h1 { margin: 0.4rem 0 1.6rem; font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: 1.1; }
-.clock { display: flex; justify-content: center; gap: clamp(1.1rem, 4vw, 2.4rem); margin: 0.8rem 0 2rem; }
+.hero p { margin: 0; font-size: 1.15rem; }
+.hero h1 { margin: 0.3rem 0 1.4rem; font-size: clamp(2rem, 5.9vw, 4.7rem); line-height: 1.05; letter-spacing: -0.025em; }
+.hero .container > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.hero .container > :nth-child(2) { animation-delay: 0.1s; }
+.hero .container > :nth-child(n + 3) { animation-delay: 0.2s; }
+.clock { display: flex; justify-content: center; gap: 0.7rem; margin: 0.9rem 0 1.7rem; text-align: center; text-shadow: none; }
 .clock[hidden] { display: none; }
-.clock b { display: block; min-width: 1.2em; font-size: clamp(2rem, 6vw, 2.7rem); font-weight: 400; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.clock span { color: var(--soft); font-size: 0.9rem; }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2rem 3rem; }
-.about h2 { font-size: 1.6rem; }
-.about p { margin-bottom: 0.7rem; }
+.clock div { min-width: 5.2rem; padding: 0.8rem 0.6rem 0.65rem; border: 1px solid rgba(205, 230, 245, 0.4); border-radius: 16px; background: rgba(12, 32, 48, 0.8); }
+.clock b { display: block; color: var(--glow); font-size: 1.9rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.clock span { font-size: 0.85rem; }
+.hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
+.hero .hint { position: absolute; right: 1rem; bottom: 1.6rem; left: 1rem; width: fit-content; margin-inline: auto; padding: 0.4rem 1.1rem; border-radius: 12px; background: rgba(12, 32, 48, 0.8); font-size: 1rem; text-wrap: balance; text-shadow: none; animation: rise 1.2s ease-out 2.4s backwards; }
+.home { padding-top: 4.4rem; }
+.home h2 { font-size: 1.35rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2.4rem 1.8rem; margin-bottom: 3.2rem; }
+.steps p { margin: 0; }
+.steps > :nth-child(2) { animation-delay: 0.1s; }
+.steps > :nth-child(3) { animation-delay: 0.2s; }
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 2rem 2.6rem; }
+.about ul { padding-left: 1.1rem; }
+.about li { margin-bottom: 0.45rem; }
 .socials { display: flex; flex-wrap: wrap; grid-column: 1 / -1; justify-content: center; gap: 0.5rem 1.6rem; }
+.cheer { width: fit-content; margin: 2.6rem auto 0; padding: 0.55rem 1.6rem; border-radius: 14px; color: var(--glow); background: var(--night); font: 700 1.3rem/1.3 var(--wide); }
+
+/* ---------- Rules and prizes ---------- */
+.text-page { max-width: 900px; }
+.text-page > .sheet + .sheet, .text-page .podium + .sheet { margin-top: 3rem; }
+.text-page h2 { margin-bottom: 0.9rem; font-size: 1.6rem; }
+.sheet h3 { font-size: 1.12rem; }
+.sheet > h3 { margin-top: 1.5rem; }
+.text-page ul { margin-bottom: 0; padding-left: 1.15rem; }
+.text-page ul + p { margin-top: 1rem; }
+.text-page li { margin-bottom: 0.55rem; }
+.sheet > p:last-child { margin-bottom: 0; }
+.jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 3rem; }
+.jump a { padding: 0.45rem 1.1rem; border-radius: 12px; color: #fff; background: rgba(16, 40, 59, 0.92); font-weight: 700; text-decoration: none; }
+.jump a:hover { color: var(--ink); background: #fff; }
+.podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2.4rem 1.6rem; margin: 0; padding: 0; list-style: none; text-align: center; }
+.podium span { display: block; color: var(--soft); font-weight: 700; }
+.podium b { font: 800 2.5rem/1.3 var(--wide); }
+.podium li:first-child { background: linear-gradient(#fff8ea, var(--glow)); }
+.podium li:first-child span { color: var(--ink); }
 
 /* ---------- Challenge board ---------- */
 .board-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem 2rem;
-  padding: 0.7rem 1rem;
-  border-radius: 12px;
-  background: var(--frost-thin);
+  justify-content: space-between;
+  gap: 0.7rem 2rem;
+  padding: 0.5rem 1.4rem 0.5rem 0.5rem;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
 }
-.board-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem; }
-.board-filter button {
-  padding: 0.45rem 0.95rem;
-  border: 0;
-  border-radius: 8px;
-  color: var(--ink);
-  background: none;
-}
-.board-filter button:hover { background: rgba(47, 99, 115, 0.1); }
-.board-filter button[aria-pressed="true"] { color: #fff; background: var(--teal); }
-.board-score { margin: 0; }
-.board-category { padding-top: 2.6rem; }
-.category-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.8rem;
-  margin-bottom: 1.3rem;
-  padding: 0.6rem 1rem;
-  border-radius: 12px;
-  background: var(--frost-thin);
-}
-.category-header h3 { margin: 0; font-size: 1.8rem; }
+.board-filter { display: flex; flex-wrap: wrap; gap: 0.2rem; }
+.board-filter button { padding: 0.5rem 1.1rem; border: 0; border-radius: 12px; color: var(--ink); background: none; }
+.board-filter button:hover { background: var(--ice); }
+.board-filter button[aria-pressed="true"] { color: #fff; background: var(--night); font-weight: 700; }
+.board-score { margin: 0; padding-left: 0.95rem; }
+.board-category { margin-top: 3.1rem; padding: 3.2rem clamp(1rem, 2.5vw, 1.9rem) 1.9rem; }
+.category-header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.8rem; }
+.category-header h3 { margin: 0; font-size: 1.5rem; }
 .category-header span { color: var(--soft); }
-.board-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 1.6rem;
-}
+.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 1.1rem; }
+/* Each challenge is a small frozen pane. Pointing at it thaws the glass, solving it lights it up. */
 [data-bs-theme] .challenge-button {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 128px;
-  padding: 1rem 1.2rem 1.7rem;
-  border: 0;
-  border-radius: 14px;
-  color: var(--ink);
-  background: #d3e1e9 url("../img/ice.webp") center / cover;
-  box-shadow: 0 4px 14px rgba(12, 28, 32, 0.28);
-  transition: transform 0.15s;
+  gap: 0.4rem;
+  min-height: 146px;
+  padding: 1.6rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid #b9d3e2;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(160deg, #1b4059, #0f283b);
+  box-shadow: 0 8px 20px rgba(10, 38, 58, 0.3);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-[data-bs-theme] .challenge-button:hover { transform: translateY(-3px); }
-.challenge-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
-.challenge-points { font-size: 1.05rem; }
-/* Solved: snow-capped berries */
-[data-bs-theme] .challenge-button.challenge-solved {
-  padding-right: 42%;
-  background: #eef4f6 url("../img/berries.webp") right center / cover no-repeat;
+.challenge-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/pane-a.webp") center / 100% 100%;
+  transition: opacity 0.7s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+.board-grid > :nth-child(even) .challenge-button::before { background-image: url("../img/pane-b.webp"); }
+.board-grid > :nth-child(3n) .challenge-button::before { scale: -1 1; }
+[data-bs-theme] .challenge-button:hover { transform: translateY(-5px); }
+.challenge-button:hover::before { opacity: 0.45; transform: scale(1.16); }
+.challenge-title, .challenge-points { position: relative; text-shadow: 0 1px 6px rgba(6, 20, 32, 0.9); }
+.challenge-title { font-size: 1.08rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+.challenge-points { font: 600 1.05rem/1.2 var(--wide); }
+[data-bs-theme] .challenge-button.challenge-solved { color: var(--ink); background: radial-gradient(circle at 50% 55%, #ffedc6, #fbbd68 60%, #c98436); box-shadow: 0 8px 26px rgba(240, 165, 75, 0.5); }
+.challenge-solved .challenge-title, .challenge-solved .challenge-points { text-shadow: none; }
 
 /* ---------- Challenge window ---------- */
-.modal-content { background: #fff; border: 0; border-radius: 14px; }
+.modal-content { border: 1px solid #fff; border-radius: 12px; background: var(--paper); box-shadow: var(--shadow); }
 .nav-tabs {
   --bs-nav-tabs-border-color: var(--line);
   --bs-nav-tabs-link-active-bg: transparent;
   --bs-nav-tabs-link-active-color: var(--ink);
-  --bs-nav-tabs-link-active-border-color: transparent transparent var(--teal);
+  --bs-nav-tabs-link-active-border-color: transparent transparent var(--blue);
   --bs-nav-tabs-link-hover-border-color: transparent;
 }
-.nav-tabs .nav-link { border-bottom-width: 2px; }
-.challenge-value { font-size: 1.4rem; }
+.nav-tabs .nav-link { border-bottom-width: 3px; }
+.challenge-name { text-wrap: balance; }
+.challenge-value { font-family: var(--wide); font-size: 1.3rem; }
 .challenge-desc { display: block; margin: 1rem 0; }
-[data-bs-theme] .challenge-submit { border-color: var(--teal); color: #fff; background: var(--teal); }
-[data-bs-theme] .challenge-submit:hover { border-color: var(--teal-dark); background: var(--teal-dark); }
-details { margin-bottom: 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+[data-bs-theme] .challenge-submit { border-color: var(--glow); color: var(--ink); background: var(--glow); font-weight: 700; }
+[data-bs-theme] .challenge-submit:hover { border-color: var(--glow-deep); background: var(--glow-deep); }
+details { margin-bottom: 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
 
 /* ---------- Buttons and forms ---------- */
-.btn { border-radius: 10px; }
-.btn-lg { padding: 0.65rem 1.7rem; font-size: 1.05rem; }
+.btn { border-radius: 12px; padding-inline: 1.2rem; font-weight: 700; }
+.btn-lg { padding: 0.7rem 1.8rem; border-radius: 14px; font-size: 1.08rem; }
 .btn-primary {
-  --bs-btn-bg: var(--teal);
-  --bs-btn-border-color: var(--teal);
-  --bs-btn-hover-bg: var(--teal-dark);
-  --bs-btn-hover-border-color: var(--teal-dark);
-  --bs-btn-active-bg: var(--teal-dark);
-  --bs-btn-active-border-color: var(--teal-dark);
-  --bs-btn-disabled-bg: var(--teal);
-  --bs-btn-disabled-border-color: var(--teal);
+  position: relative;
+  overflow: hidden;
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--glow);
+  --bs-btn-border-color: var(--glow);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--glow-deep);
+  --bs-btn-hover-border-color: var(--glow-deep);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--glow-deep);
+  --bs-btn-active-border-color: var(--glow-deep);
+  --bs-btn-disabled-color: var(--ink);
+  --bs-btn-disabled-bg: var(--glow);
+  --bs-btn-disabled-border-color: var(--glow);
 }
-.btn-light { --bs-btn-color: var(--ink); --bs-btn-bg: #fff; --bs-btn-border-color: #fff; }
+.hero .btn-primary::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent); animation: glint 5s ease-in-out infinite; }
+.btn-light {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--line);
+  --bs-btn-hover-bg: var(--ice);
+  --bs-btn-hover-border-color: var(--line);
+}
 .form-control,
-.form-select { border-color: #b9cfd6; border-radius: 10px; background-color: #fff; }
+.form-select { border: 1px solid #9fb6c6; border-radius: 14px; padding-block: 0.6rem; background-color: #fff; }
 .form-control:focus,
-.form-select:focus { border-color: var(--teal); background-color: #fff; box-shadow: 0 0 0 3px rgba(47, 99, 115, 0.2); }
+.form-select:focus { border-color: var(--blue); background-color: #fff; box-shadow: 0 0 0 3px rgba(29, 95, 145, 0.22); }
 
 /* ---------- Tables, tabs, graph ---------- */
 .table {
@@ -234,58 +354,61 @@ details { margin-bottom: 0.5rem; padding: 0.7rem 1rem; border: 1px solid var(--l
   --bs-table-color: var(--ink);
   --bs-table-striped-bg: transparent;
   --bs-table-striped-color: var(--ink);
-  --bs-table-hover-bg: rgba(255, 255, 255, 0.5);
-  --bs-table-border-color: rgba(63, 104, 120, 0.16);
+  --bs-table-hover-bg: #fff;
+  --bs-table-border-color: var(--line);
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 14px;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--frost);
+  background: var(--paper);
+  box-shadow: var(--shadow);
 }
-.table > thead > tr > * { padding-top: 0.85rem; padding-bottom: 0.85rem; background: var(--frost-head); }
+.table > thead > tr > * { padding-top: 0.9rem; padding-bottom: 0.9rem; color: #fff; background: var(--night); }
+.table > thead a { color: inherit; }
 .table > tbody > tr > * { padding-top: 0.95rem !important; padding-bottom: 0.95rem !important; }
 .table > tbody > tr:last-child > * { border-bottom: 0; }
-.table a { color: var(--ink); font-weight: 700; }
-.table a:hover { color: var(--teal); }
-.nav-pills {
-  --bs-nav-pills-border-radius: 8px;
-  --bs-nav-pills-link-active-bg: var(--teal);
-  padding: 0.4rem;
-}
-#score-graph { margin-bottom: 1.5rem; padding: 1.2rem 0.5rem; }
+.table > tbody a { color: var(--ink); font-weight: 700; }
+.table > tbody a:hover { color: var(--blue); }
+.nav-pills { --bs-nav-pills-border-radius: 16px; --bs-nav-pills-link-active-bg: var(--night); padding: 0.4rem; border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); }
+#score-graph { margin-bottom: 1.8rem; padding: 3rem 0.5rem 1.2rem; }
 
-/* Section headings that sit straight on the photo, such as Members and Solves */
-main > .container h3:not(.category-header h3) {
+/* Section headings that sit straight on the scene, such as Members and Solves */
+main > .container h3:not(.category-header h3, .sheet h3) {
   display: table;
-  padding: 0.3rem 0.9rem;
-  border-radius: 10px;
-  background: var(--frost-thin);
-  font-size: 1.4rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--night);
+  font-size: 1.1rem;
 }
 main > .container h3.text-center { margin-inline: auto; }
 
-/* Tablets and small laptops: keep the whole menu on one line */
-@media (min-width: 768px) and (max-width: 991px) {
-  .navbar > .container { max-width: none; }
-  .navbar .nav-link { padding-inline: 0.35rem !important; font-size: 0.94rem; }
-}
-@media (min-width: 992px) and (max-width: 1199px) {
-  .navbar .d-lg-inline { font-size: 0; }
-  .navbar .d-lg-inline i { padding: 0 !important; font-size: 1rem; }
-}
+/* ---------- Footer ---------- */
+html { position: static; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; }
+main { flex: 1; margin: 0; padding: 0; }
+.footer { position: static; z-index: auto; height: auto; margin-top: 4rem; padding: 1.4rem 0; line-height: 1.5; color: #fff; background: rgba(10, 28, 43, 0.94); }
+.footer .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.8rem; }
+.footer a { color: #c9deec; font-size: 0.95rem; text-decoration: none; }
+.footer a:hover { color: #fff; }
+
 @media (max-width: 575px) {
-  .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem 0.9rem; }
-  [data-bs-theme] .challenge-button { min-height: 172px; padding: 0.9rem 0.7rem 1.5rem; }
-  /* Too narrow for text beside the berries, so they hang below it */
-  [data-bs-theme] .challenge-button.challenge-solved {
-    justify-content: flex-start;
-    min-height: 172px;
-    padding: 0.9rem 0.7rem 5rem;
-    background: linear-gradient(#eef4f6 41%, rgba(238, 244, 246, 0) 62%), #eef4f6 url("../img/berries.webp") right bottom / auto 104px no-repeat;
-  }
+  .navbar-brand { margin-right: 0; font-size: 1rem; }
+  .navbar-toggler { padding-inline: 0.4rem; }
+  .hero h1 { font-size: clamp(1.7rem, 9.4vw, 3rem); }
+  .clock { gap: 0.45rem; }
+  .clock div { min-width: 0; flex: 1 1 0; max-width: 5rem; padding-inline: 0.2rem; }
+  .clock b { font-size: 1.55rem; }
+  .clock span { font-size: 0.78rem; }
+  .board-top { padding-right: 0.5rem; }
+  .board-score { padding-bottom: 0.3rem; }
+  .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  [data-bs-theme] .challenge-button { padding-inline: 0.6rem; }
   .challenge-title { font-size: 1rem; }
 }
+/* Calmer for people who ask for less motion: slower snow, nothing slides in */
 @media (prefers-reduced-motion: reduce) {
   .snow::before, .snow::after { animation: fall calc(var(--fall) * 2) linear infinite; }
-  [data-bs-theme] .challenge-button { transition: none; }
+  .sheet, form[method="post"][accept-charset], .board-category, .hero .container > *, .hero .hint { animation: none; }
+  [data-bs-theme] .challenge-button, .challenge-button::before { transition: none; }
 }
